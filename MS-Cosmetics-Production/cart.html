@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - MS Cosmetics</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .cart-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            padding: 4rem 5%;
+        }
+        @media (max-width: 900px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .cart-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+        }
+        .item-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            background-color: var(--bg-tertiary);
+        }
+        .item-details h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+        .item-details .price-old {
+            text-decoration: line-through;
+            color: var(--brand-primary);
+            font-size: 0.9rem;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background-color: var(--bg-primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+        }
+        .qty-btn {
+            background: transparent;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        .qty-number {
+            font-weight: 600;
+        }
+
+        .item-price-total {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .remove-btn {
+            background: transparent;
+            color: var(--text-secondary);
+        }
+        .remove-btn:hover {
+            color: red;
+        }
+
+        .summary-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+        }
+        .summary-card h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--brand-primary);
+        }
+
+        .form-section {
+            margin-top: 2rem;
+        }
+        .form-section h4 {
+            margin-bottom: 1rem;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .form-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        .form-input:focus {
+            border-color: var(--brand-primary);
+            outline: none;
+        }
+        textarea.form-input {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .place-order-btn {
+            width: 100%;
+            background-color: var(--brand-primary);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(229, 91, 60, 0.3);
+        }
+        .place-order-btn:hover {
+            background-color: var(--brand-hover);
+            transform: translateY(-2px);
+        }
+
+        .checkout-perks {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">ms Cosmetics</a>
+        <ul class="nav-links">
+            <li><a href="men.html">Men</a></li>
+            <li><a href="women.html">Women</a></li>
+            <li><a href="kids.html">Kids</a></li>
+            <li><a href="cosmetics.html">Cosmetics</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="search-bar">
+                <i data-lucide="search"></i>
+                <input type="text" placeholder="Search here...">
+            </div>
+            <button class="icon-btn" id="theme-toggle">
+                <i data-lucide="moon" id="theme-icon"></i>
+            </button>
+            <button class="icon-btn">
+                <i data-lucide="user"></i>
+            </button>
+            <a href="cart.html" class="icon-btn">
+                <i data-lucide="shopping-bag" style="color: var(--brand-primary);"></i>
+            </a>
+        </div>
+    </nav>
+
+    <div class="cart-container">
+        
+        <!-- Cart Items -->
+        <div>
+            <div class="cart-title">
+                <h1 class="h2">Shopping Cart</h1>
+                <span class="text-secondary">1 item</span>
+            </div>
+
+            <div class="cart-item" id="cart-item-1">
+                <div class="item-info">
+                    <img src="assets/coral_dress.png" class="item-image" alt="Coral Straw Sun Hat" id="cart-item-img">
+                    <div class="item-details">
+                        <h4 id="cart-item-title">Coral Straw Sun Hat</h4>
+                        <span class="price-old" id="cart-item-old-price">৳2,800</span>
+                    </div>
+                </div>
+                
+                <div style="display:flex; align-items:center; gap: 2rem;">
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="updateQty(-1)">-</button>
+                        <span class="qty-number" id="qty-val">1</span>
+                        <button class="qty-btn" onclick="updateQty(1)">+</button>
+                    </div>
+
+                    <span class="item-price-total">৳<span id="price-val">2400</span></span>
+                    
+                    <button class="remove-btn" onclick="removeItem()"><i data-lucide="x"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Summary & Delivery -->
+        <div>
+            <div class="summary-card">
+                <h3>Order Summary</h3>
+                <div class="summary-row">
+                    <span>Subtotal (<span id="summary-qty">1</span> items)</span>
+                    <span style="font-weight:600; color:var(--text-primary);">৳<span id="summary-subtotal">2400</span></span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery Charge</span>
+                    <span style="font-weight:600; color:var(--text-primary);">৳80</span>
+                </div>
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span>৳<span id="summary-total">2480</span></span>
+                </div>
+
+                <div class="form-section">
+                    <h4>Delivery Details</h4>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" class="form-input" placeholder="e.g. Farhan Ahmed" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Phone Number *</label>
+                        <input type="text" class="form-input" placeholder="+880 1XXX-XXXXXX" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email Address (Optional)</label>
+                        <input type="email" class="form-input" placeholder="you@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Delivery Address *</label>
+                        <textarea class="form-input" placeholder="House/Flat No., Road, Area, City, District" required></textarea>
+                    </div>
+
+                    <button class="place-order-btn" onclick="placeOrder()">Place Order — Cash on Delivery</button>
+
+                    <div class="checkout-perks">
+                        ✓ Secure Checkout | ✓ 30-Day Returns | ✓ COD Available
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Newsletter -->
+    <!-- (Reusing the same newsletter block for consistency with layout design) -->
+    <section class="newsletter" style="margin: 4rem 5%; background-color: #5B403D; color: white; padding: 4rem 5%; border-radius: 20px; text-align: center;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Join the MS Cosmetics Crew</h2>
+        <p>Get 15% off your first order and stay updated via our newsletter.</p>
+        <div style="display: flex; max-width: 500px; margin: 2rem auto 0; background-color: rgba(0,0,0,0.3); border-radius: 30px; padding: 0.5rem;">
+            <input type="email" placeholder="your@email.com" style="flex: 1; background: transparent; border: none; padding: 0.8rem 1.5rem; color: white; outline:none;">
+            <button style="background-color: #CB4F35; color: white; padding: 0.8rem 2rem; border-radius: 25px; font-weight: 600; border:none; cursor:pointer;">Subscribe</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content container">
+            <div class="footer-col" style="flex:2;">
+                <h4 class="logo">ms Cosmetics</h4>
+                <p class="text-sm text-secondary" style="max-width: 250px; line-height: 1.6; margin-top: 1rem;">
+                    Creating beautiful daily staples for all stages in life while maintaining fun and playful patterns.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="men.html">Men's Collection</a></li>
+                    <li><a href="women.html">Women's Collection</a></li>
+                    <li><a href="kids.html">Kid's Corner</a></li>
+                    <li><a href="cosmetics.html">Beauty Line</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="sustainability.html">Sustainability</a></li>
+                    <li><a href="returns.html">Returns</a></li>
+                    <li><a href="delivery.html">Delivery</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Social Media</h4>
+                <div class="social-links">
+    <a href="https://facebook.com/" target="_blank" title="Facebook">
+        <svg fill="currentColor" viewBox="0 0 24 24" width="20" height="20"><path d="M12 2.04c-5.5 0-10 4.48-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.54-4.5-10.02-10-10.02z"/></svg>
+    </a>
+    <a href="https://instagram.com/" target="_blank" title="Instagram">
+        <svg fill="currentColor" viewBox="0 0 24 24" width="20" height="20"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.4 5.6 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.6 18.4 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 .12-.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+    </a>
+    <a href="https://youtube.com/" target="_blank" title="YouTube">
+        <svg fill="currentColor" viewBox="0 0 24 24" width="20" height="20"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM9.5 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+    </a>
+    <a href="https://tiktok.com/" target="_blank" title="TikTok">
+        <svg fill="currentColor" viewBox="0 0 24 24" width="20px" height="20px">
+            <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+        </svg>
+    </a>
+</div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/8801234567890" target="_blank" class="floating-whatsapp">
+        <svg fill="#fff" viewBox="0 0 24 24" width="35px" height="35px"><path d="M11.99 2C6.47 2 2 6.48 2 12c0 1.76.46 3.42 1.25 4.89L2 22l5.24-1.18c1.43.74 3.05 1.18 4.75 1.18 5.52 0 10-4.48 10-10S17.51 2 11.99 2zm0 18.17c-1.46 0-2.87-.38-4.13-1.07l-.3-.16-3.07.7.83-2.95-.19-.3C4.38 15.06 4 13.58 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8.01 8zM16.3 14.8c-.24-.12-1.4-.69-1.62-.77-.21-.08-.37-.12-.52.12-.15.24-.61.77-.75.93-.14.16-.28.18-.52.06-.24-.12-1-.37-1.91-1.18-.7-.63-1.18-1.41-1.32-1.65-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.52-1.26-.71-1.72-.19-.46-.38-.4-.52-.41-.14-.01-.3-.01-.46-.01-.16 0-.41.06-.63.3-.22.24-.85.83-.85 2.03 0 1.2.87 2.36.99 2.52.12.16 1.7 2.62 4.14 3.67.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.48-.07 1.4-.57 1.6-1.12.19-.55.19-1.02.13-1.12-.06-.11-.22-.17-.46-.29z"/></svg>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+    <script>
+        let basePrice = 2400;
+        const deliveryCharge = 80;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const storedPrice = sessionStorage.getItem('currentProductPrice');
+            const storedTitle = sessionStorage.getItem('currentProductTitle');
+            const storedImg = sessionStorage.getItem('currentProductImage');
+
+            if (storedPrice) {
+                basePrice = parseInt(storedPrice.replace(/[^0-9]/g, ''));
+                document.getElementById('cart-item-old-price').innerText = '৳' + (basePrice + 400).toLocaleString();
+            }
+            if (storedTitle) document.getElementById('cart-item-title').innerText = storedTitle;
+            if (storedImg) document.getElementById('cart-item-img').src = storedImg;
+            
+            updateQty(0);
+        });
+
+        function updateQty(change) {
+            let qtyElem = document.getElementById('qty-val');
+            if(!qtyElem) return;
+            let currentQty = parseInt(qtyElem.innerText);
+            let newQty = currentQty + change;
+            if (newQty < 1) newQty = 1;
+            qtyElem.innerText = newQty;
+            
+            let newPrice = basePrice * newQty;
+            document.getElementById('price-val').innerText = newPrice.toLocaleString('en-IN');
+            document.getElementById('summary-qty').innerText = newQty;
+            document.getElementById('summary-subtotal').innerText = newPrice.toLocaleString('en-IN');
+            document.getElementById('summary-total').innerText = (newPrice + deliveryCharge).toLocaleString('en-IN');
+        }
+
+        async function placeOrder() {
+            const btn = document.querySelector('.place-order-btn');
+            const originalText = btn.innerHTML;
+            
+            const nameInput = document.querySelector('input[placeholder="e.g. Farhan Ahmed"]');
+            const phoneInput = document.querySelector('input[placeholder="+880 1XXX-XXXXXX"]');
+            const emailInput = document.querySelector('input[placeholder="you@example.com"]');
+            const addressInput = document.querySelector('textarea[placeholder="House/Flat No., Road, Area, City, District"]');
+
+            if(!nameInput.value || !phoneInput.value || !addressInput.value) {
+                alert("Please fill out all required delivery details.");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = 'Processing...';
+
+            const totalAmount = parseInt(document.getElementById('summary-total').innerText.replace(/[^0-9]/g, ''));
+            const productTitle = document.getElementById('cart-item-title').innerText;
+            const size = sessionStorage.getItem('currentProductSize') || 'N/A';
+            const color = sessionStorage.getItem('currentProductColor') || 'N/A';
+
+            const orderData = {
+                customer_name: nameInput.value,
+                customer_number: phoneInput.value,
+                customer_email: emailInput.value || null,
+                customer_address: addressInput.value,
+                product_title: productTitle,
+                product_size: size,
+                product_color: color,
+                total_amount: totalAmount
+            };
+
+            const { error } = await supabaseClient.from('orders').insert([orderData]);
+
+            if (error) {
+                alert("Order failed: " + error.message);
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+                return;
+            }
+
+            btn.innerHTML = '<i data-lucide="check"></i> Success!';
+            btn.style.backgroundColor = '#2c8a41';
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                alert("Thank you! Your order has been placed successfully.");
+                window.location.href = 'index.html';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
+
+

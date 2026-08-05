@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Men's Collection - MS Cosmetics</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .page-header { background-color: var(--bg-tertiary); padding: 4rem 5% 2rem; text-align: center; margin-bottom: 3rem; border-bottom: 1px solid var(--border-color); }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">ms Cosmetics</a>
+        <ul class="nav-links">
+            <li><a href="men.html" class="active">Men</a></li>
+            <li><a href="women.html">Women</a></li>
+            <li><a href="kids.html">Kids</a></li>
+            <li><a href="cosmetics.html">Cosmetics</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="search-bar"><i data-lucide="search"></i><input type="text" placeholder="Search here..."></div>
+            <button class="icon-btn" id="theme-toggle"><i data-lucide="moon" id="theme-icon"></i></button>
+            <button class="icon-btn"><i data-lucide="user"></i></button>
+            <a href="cart.html" class="icon-btn"><i data-lucide="shopping-bag"></i></a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1 class="h1">Men's Collection</h1>
+        <p class="text-secondary" style="margin-top: 1rem;">Explore the latest daily essentials for men.</p>
+    </div>
+
+    <section class="container" style="margin-bottom: 5rem;">
+        <div class="product-grid">
+            <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                <img src="assets/mens_shirt.png" alt="Polo Collar Shirt" class="product-image">
+                <h3 class="product-title">Polo Collar Shirt</h3>
+                <p class="product-price">৳1800</p>
+                <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+            <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                <img src="assets/mens_shirt.png" alt="Blue Chino Pants" class="product-image">
+                <h3 class="product-title">Blue Chino Pants</h3>
+                <p class="product-price">৳2200</p>
+                <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+            <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                <img src="assets/coral_dress.png" alt="Olive Leather Wallet" class="product-image">
+                <h3 class="product-title">Olive Leather Wallet</h3>
+                <p class="product-price">৳1200</p>
+                <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+            <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                <img src="assets/mens_shirt.png" alt="Casual Light Pullover" class="product-image">
+                <h3 class="product-title">Casual Light Pullover</h3>
+                <p class="product-price">৳2600</p>
+                <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content container">
+            <div class="footer-col" style="flex:2;">
+                <h4 class="logo">ms Cosmetics</h4>
+                <p class="text-sm text-secondary" style="max-width: 250px; line-height: 1.6; margin-top: 1rem;">Creating beautiful daily staples...</p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="men.html">Men's Collection</a></li>
+                    <li><a href="women.html">Women's Collection</a></li>
+                    <li><a href="kids.html">Kid's Corner</a></li>
+                    <li><a href="cosmetics.html">Beauty Line</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul><li><a href="about.html">About Us</a></li><li><a href="sustainability.html">Sustainability</a></li><li><a href="returns.html">Returns</a></li><li><a href="delivery.html">Delivery</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Social Media</h4>
+                <div class="social-links">
+    <a href="https://facebook.com/" target="_blank" title="Facebook">
+        <svg fill="currentColor" viewBox="0 0 24 24" width="20" height="20"><path d="M12 2.04c-5.5 0-10 4.48-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.54-4.5-10.02-10-10.02z"/></svg>
+    </a>
+    <a href="https://instagram.com/" target="_blank" title="Instagram">
+        <svg fill="currentColor" viewBox="0 0 24 24" width="20" height="20"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.4 5.6 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.6 18.4 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 .12-.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+    </a>
+    <a href="https://youtube.com/" target="_blank" title="YouTube">
+        <svg fill="currentColor" viewBox="0 0 24 24" width="20" height="20"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM9.5 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+    </a>
+    <a href="https://tiktok.com/" target="_blank" title="TikTok">
+        <svg fill="currentColor" viewBox="0 0 24 24" width="20px" height="20px">
+            <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+        </svg>
+    </a>
+</div>
+            </div>
+        </div>
+    </footer>
+    <a href="https://wa.me/8801234567890" target="_blank" class="floating-whatsapp">
+        <svg fill="#fff" viewBox="0 0 24 24" width="35px" height="35px"><path d="M11.99 2C6.47 2 2 6.48 2 12c0 1.76.46 3.42 1.25 4.89L2 22l5.24-1.18c1.43.74 3.05 1.18 4.75 1.18 5.52 0 10-4.48 10-10S17.51 2 11.99 2zm0 18.17c-1.46 0-2.87-.38-4.13-1.07l-.3-.16-3.07.7.83-2.95-.19-.3C4.38 15.06 4 13.58 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8.01 8zM16.3 14.8c-.24-.12-1.4-.69-1.62-.77-.21-.08-.37-.12-.52.12-.15.24-.61.77-.75.93-.14.16-.28.18-.52.06-.24-.12-1-.37-1.91-1.18-.7-.63-1.18-1.41-1.32-1.65-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.52-1.26-.71-1.72-.19-.46-.38-.4-.52-.41-.14-.01-.3-.01-.46-.01-.16 0-.41.06-.63.3-.22.24-.85.83-.85 2.03 0 1.2.87 2.36.99 2.52.12.16 1.7 2.62 4.14 3.67.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.48-.07 1.4-.57 1.6-1.12.19-.55.19-1.02.13-1.12-.06-.11-.22-.17-.46-.29z"/></svg>
+    </a>
+    <script src="script.js"></script>
+</body>
+</html>
+
+

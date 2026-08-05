@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Subscription - MS Cosmetics</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background-color: #f5f5f5; }
+        .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; max-width: 400px; width: 90%; }
+        h2 { color: #111; }
+        .success { color: #2e7d32; }
+        .error { color: #d32f2f; }
+        .code { background: #eee; padding: 10px; font-weight: bold; font-size: 1.2rem; margin: 1rem 0; border: 1px dashed #999; }
+        .btn { display: inline-block; padding: 0.8rem 1.5rem; background: #111; color: white; text-decoration: none; border-radius: 5px; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="card" id="status-card">
+        <h2>Verifying...</h2>
+        <p>Please wait while we verify your email address.</p>
+    </div>
+
+    <script>
+        async function verify() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const token = urlParams.get('token');
+            const email = urlParams.get('email');
+            const card = document.getElementById('status-card');
+
+            if (!token || !email) {
+                card.innerHTML = `<h2 class="error">Invalid Link</h2><p>The verification link is broken or incomplete.</p>`;
+                return;
+            }
+
+            const { data, error } = await supabaseClient
+                .from('newsletters')
+                .update({ is_verified: true })
+                .eq('token', token)
+                .eq('email', email)
+                .select();
+
+            if (error || !data || data.length === 0) {
+                card.innerHTML = `<h2 class="error">Verification Failed</h2><p>We couldn't verify your email. It may have already been verified or the link expired.</p>`;
+            } else {
+                card.innerHTML = `
+                    <h2 class="success">Email Verified!</h2>
+                    <p>Congratulations! Your subscription is now active.</p>
+                    <p>Your exclusive discount code is:</p>
+                    <div class="code">MS15COSMOS</div>
+                    <p>Use this at checkout for 15% off.</p>
+                    <a href="index.html" class="btn">Shop Now</a>
+                `;
+            }
+        }
+        verify();
+    </script>
+</body>
+</html>

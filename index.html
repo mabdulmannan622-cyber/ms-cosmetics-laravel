@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MS Cosmetics - New Season Fun | Up to 50% Off</title>
+    <meta name="description" content="Shop the latest fashion for Women, Men, Kids and Beauty at MS Cosmetics. Up to 50% off on new season collection.">
+    
+    <!-- Preconnect & Preload for 1-second load speed -->
+    <link rel="preload" as="image" href="assets/hero-desktop.jpeg" media="(min-width: 769px)">
+    <link rel="preload" as="image" href="assets/hero-mobile.jpeg" media="(max-width: 768px)">
+    <link rel="preconnect" href="https://kyubojrkltexsyizimrc.supabase.co">
+    <link rel="preconnect" href="https://unpkg.com">
+    
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">MS <span>COSMETICS</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="men.html">Men</a></li>
+            <li><a href="women.html">Women</a></li>
+            <li><a href="kids.html">Kids</a></li>
+            <li><a href="cosmetics.html">Beauty</a></li>
+            <li><a href="electronics.html">Electronics</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="search-bar">
+                <i data-lucide="search"></i>
+                <input type="text" placeholder="Search here...">
+            </div>
+            <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
+                <i data-lucide="moon" id="theme-icon"></i>
+            </button>
+            <button class="icon-btn" title="Account">
+                <i data-lucide="user"></i>
+            </button>
+            <a href="cart.html" class="icon-btn cart-btn" title="Cart">
+                <i data-lucide="shopping-bag"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" style="padding: 0; background: transparent;">
+        <picture>
+            <source media="(max-width: 768px)" srcset="assets/hero-mobile.jpeg">
+            <img src="assets/hero-desktop.jpeg" alt="MS Cosmetics Hero Banner" style="width: 100%; display: block; object-fit: cover; height: auto;">
+        </picture>
+    </section>
+
+    <!-- Category Circles -->
+    <section class="category-circles-section">
+        <div class="category-circles">
+            <div class="category-card" onclick="window.location.href='women.html'">
+                <div class="category-circle" style="background-image: url('assets/coral_dress.png'); background-color: #F8E3D2;">
+                    <div class="circle-overlay"></div>
+                </div>
+                <span>Women</span>
+            </div>
+            <div class="category-card" onclick="window.location.href='men.html'">
+                <div class="category-circle" style="background-image: url('assets/mens_shirt.png'); background-color: #E8DCCB;">
+                    <div class="circle-overlay"></div>
+                </div>
+                <span>Men</span>
+            </div>
+            <div class="category-card" onclick="window.location.href='kids.html'">
+                <div class="category-circle" style="background-image: url('assets/cosmetics_jar.png'); background-color: #E2F0EA;">
+                    <div class="circle-overlay"></div>
+                </div>
+                <span>Kids</span>
+            </div>
+            <div class="category-card" onclick="window.location.href='cosmetics.html'">
+                <div class="category-circle" style="background-image: url('assets/cosmetics_jar.png'); background-color: #FFF3F0;">
+                    <div class="circle-overlay"></div>
+                </div>
+                <span>Beauty</span>
+            </div>
+            <div class="category-card" onclick="window.location.href='electronics.html'">
+                <div class="category-circle" style="background-image: url('assets/mens_shirt.png'); background-color: #E8F0FF;">
+                    <div class="circle-overlay"></div>
+                </div>
+                <span>Electronics</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flash Sale Banner -->
+    <div class="flash-sale" id="flash-sale-container">
+        <div class="flash-left">
+            <div class="flash-tag">⚡ Limited Time Offer</div>
+            <h2 id="flash-sale-header" class="flash-title">FLASH SALE!</h2>
+            <p id="flash-sale-desc" class="flash-desc">Buy now and get an exclusive discount. Hurry up, time is running out!</p>
+        </div>
+        <div class="flash-center">
+            <div id="flash-badge" class="flash-badge-pct">15% OFF</div>
+            <div id="countdown-timer" class="countdown-timer">
+                <div class="cd-box"><span id="cd-days">00</span><div class="cd-label">Days</div></div>
+                <div class="cd-colon">:</div>
+                <div class="cd-box"><span id="cd-hours">00</span><div class="cd-label">Hours</div></div>
+                <div class="cd-colon">:</div>
+                <div class="cd-box"><span id="cd-mins">00</span><div class="cd-label">Mins</div></div>
+                <div class="cd-colon">:</div>
+                <div class="cd-box"><span id="cd-secs">00</span><div class="cd-label">Secs</div></div>
+            </div>
+        </div>
+        <div class="flash-right">
+            <button class="btn-flash-shop" onclick="window.location.href='product.html'">Shop The Sale</button>
+        </div>
+    </div>
+
+    <!-- New Arrivals -->
+    <section class="section-block" id="new-arrivals">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-header-left">
+                    <h2 class="section-title">New Arrivals</h2>
+                    <p class="section-subtitle">Fresh picks from the latest collection</p>
+                </div>
+                <a href="women.html" class="view-all-btn">View All &rarr;</a>
+            </div>
+            <div class="product-grid" id="category-grid"></div>
+        </div>
+    </section>
+
+    <!-- Women's Fashion -->
+    <section class="section-block" style="background: var(--bg-secondary); padding: 4rem 0;">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-header-left">
+                    <h2 class="section-title">Women's Fashion</h2>
+                    <p class="section-subtitle">Trending Styles for Modern Women</p>
+                </div>
+                <div class="filter-pills">
+                    <span class="pill active">New</span>
+                    <span class="pill">Popular</span>
+                    <a href="women.html" class="view-all-btn">Shop Collection &rarr;</a>
+                </div>
+            </div>
+            <div class="product-grid women-grid" id="home-women-grid"></div>
+        </div>
+    </section>
+
+    <!-- Men's Essentials -->
+    <section class="section-block">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-header-left">
+                    <h2 class="section-title">Men's Essentials</h2>
+                    <p class="section-subtitle">Premium Foundation Pieces</p>
+                </div>
+                <a href="men.html" class="view-all-btn">Explore Essentials &rarr;</a>
+            </div>
+            <div class="product-grid men-grid" id="home-men-grid"></div>
+        </div>
+    </section>
+
+    <!-- The Kids Corner -->
+    <section class="kids-section">
+        <div class="container">
+            <div class="kids-header">
+                <h2 class="kids-title">THE KIDS<br><span>CORNER</span></h2>
+                <p class="kids-subtitle">Trendy &amp; Comfortable Clothes for All Ages</p>
+            </div>
+            <div class="product-grid kids-grid" id="home-kids-grid"></div>
+            <div class="kids-buttons">
+                <a href="kids.html" class="btn-kids-primary">Shop Babies</a>
+                <a href="kids.html" class="btn-kids-outline">Shop Kids</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beauty & Cosmetics -->
+    <section class="section-block" style="background: var(--bg-secondary); padding: 4rem 0;">
+        <div class="container">
+            <div class="cosmetics-header">
+                <span class="section-eyebrow">Glow Naturally</span>
+                <h2 class="section-title">Beauty &amp; Cosmetics</h2>
+            </div>
+            <div class="product-grid cosmetics-grid" id="home-cosmetics-grid"></div>
+        </div>
+    </section>
+
+    <!-- Electronics -->
+    <section class="section-block">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-header-left">
+                    <h2 class="section-title">Electronics &amp; Tech</h2>
+                    <p class="section-subtitle">Top Gadgets &amp; Devices</p>
+                </div>
+                <a href="electronics.html" class="view-all-btn">Explore Devices &rarr;</a>
+            </div>
+            <div class="product-grid" id="home-electronics-grid"></div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title" style="text-align:center; margin-bottom: 3rem;">Loved by Families Everywhere</h2>
+            <div class="testimonials-grid" id="testimonials-grid">
+                <!-- Static fallbacks shown until JS loads -->
+                <div class="testimonial-card" onclick="openAllReviewsModal()" style="cursor: pointer;">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"The cutest and extremely sustainable. It literally passes the playground test while remaining beautiful!"</p>
+                    <div class="testimonial-author">
+                        <img src="assets/coral_dress.png" class="author-avatar" alt="Sarah Jenkins">
+                        <div>
+                            <h4>Sarah Jenkins</h4>
+                            <span>Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" onclick="openAllReviewsModal()" style="cursor: pointer;">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"I loved the gorgeous aesthetics. We use the MS Cosmetics crew products daily!"</p>
+                    <div class="testimonial-author">
+                        <img src="assets/mens_shirt.png" class="author-avatar" alt="Clara Shane">
+                        <div>
+                            <h4>Clara Shane</h4>
+                            <span>Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" onclick="openAllReviewsModal()" style="cursor: pointer;">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Absolutely beautiful! Exceeds expectations for both kids and adult fashion routines."</p>
+                    <div class="testimonial-author">
+                        <img src="assets/cosmetics_jar.png" class="author-avatar" alt="Mia T. Smith">
+                        <div>
+                            <h4>Mia T. Smith</h4>
+                            <span>Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align:center; margin-top:2.5rem;">
+                <button onclick="openAllReviewsModal()" style="background:#1e293b; color:#fff; border:none; padding:0.8rem 2.2rem; border-radius:30px; font-size:1rem; font-weight:600; cursor:pointer; transition:background 0.2s;" onmouseover="this.style.background='#2563eb'" onmouseout="this.style.background='#1e293b'">See All Reviews →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Reviews Modal -->
+    <div id="all-reviews-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index:9999; justify-content:center; align-items:flex-start; overflow-y:auto; padding:2rem 0;">
+        <div style="background:var(--bg-secondary); color:var(--text-primary); border:1px solid var(--border-color); box-shadow:var(--card-shadow); border-radius:16px; width:90%; max-width:700px; margin:2rem auto; padding:2rem; position:relative;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); padding-bottom:1rem; margin-bottom:1.5rem;">
+                <h2 style="margin:0; font-size:1.5rem; color:var(--text-primary);">All Customer Reviews</h2>
+                <button onclick="closeAllReviewsModal()" style="background:transparent; border:none; font-size:2rem; cursor:pointer; line-height:1; color:var(--text-primary);">&times;</button>
+            </div>
+            <div id="all-reviews-content" style="display:flex; flex-direction:column; gap:1.5rem;">
+                <p style="color:var(--text-secondary);">Loading reviews...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Load dynamic reviews from Supabase into homepage (max 3)
+    async function loadHomeReviews() {
+        if (typeof supabaseClient === 'undefined') return;
+        const { data: reviews } = await supabaseClient
+            .from('reviews')
+            .select('*')
+            .order('created_at', { ascending: false })
+            .limit(3);
+
+        if (!reviews || reviews.length === 0) return;
+
+        const grid = document.getElementById('testimonials-grid');
+        if (!grid) return;
+        grid.innerHTML = reviews.map(r => {
+            const stars = '★'.repeat(r.rating || 5) + '☆'.repeat(5 - (r.rating || 5));
+            const avatarHtml = `<div class="author-avatar" style="background:var(--bg-tertiary); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--text-secondary); font-size:1.2rem;">${r.customer_name.charAt(0).toUpperCase()}</div>`;
+            const textHtml = r.review_text ? `<p class="testimonial-text">"${r.review_text}"</p>` : '';
+            const imgHtml = r.screenshot_url
+                ? `<div class="review-img-container" style="margin-top: 1rem; position: relative; cursor: pointer; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-color); max-height: 140px;" onclick="event.stopPropagation(); openLightbox('${r.screenshot_url}')">
+                    <img src="${r.screenshot_url}" style="width: 100%; height: 140px; object-fit: cover; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                    <div style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.6); color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.7rem; display: flex; align-items: center; gap: 4px; font-weight: 500;">
+                        🔍 Click to zoom
+                    </div>
+                   </div>`
+                : '';
+            return `
+            <div class="testimonial-card" onclick="openAllReviewsModal()" style="display:flex; flex-direction:column; justify-content:space-between; cursor:pointer;">
+                <div>
+                    <div class="stars">${stars}</div>
+                    ${textHtml}
+                    ${imgHtml}
+                </div>
+                <div class="testimonial-author" style="margin-top:1.5rem;">
+                    ${avatarHtml}
+                    <div>
+                        <h4>${r.customer_name}</h4>
+                        <span>Verified Buyer</span>
+                    </div>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    async function openAllReviewsModal() {
+        const modal = document.getElementById('all-reviews-modal');
+        modal.style.display = 'flex';
+        const content = document.getElementById('all-reviews-content');
+        content.innerHTML = '<p style="color:var(--text-secondary);">Loading...</p>';
+
+        if (typeof supabaseClient === 'undefined') {
+            content.innerHTML = '<p style="color:var(--text-secondary);">Could not load reviews.</p>';
+            return;
+        }
+
+        const { data: reviews } = await supabaseClient
+            .from('reviews')
+            .select('*')
+            .order('created_at', { ascending: false });
+
+        if (!reviews || reviews.length === 0) {
+            content.innerHTML = '<p style="color:var(--text-secondary);">No reviews yet.</p>';
+            return;
+        }
+
+        content.innerHTML = reviews.map(r => {
+            const stars = '★'.repeat(r.rating || 5) + '☆'.repeat(5 - (r.rating || 5));
+            const textHtml = r.review_text ? `<p style="font-style:italic; color:var(--text-secondary); margin:0.5rem 0;">"${r.review_text}"</p>` : '';
+            const imgHtml = r.screenshot_url
+                ? `<div class="review-img-container" style="margin-top: 1rem; position: relative; cursor: pointer; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-color); max-height: 250px;" onclick="event.stopPropagation(); openLightbox('${r.screenshot_url}')">
+                    <img src="${r.screenshot_url}" style="width: 100%; height: 250px; object-fit: cover; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+                    <div style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.6); color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.7rem; display: flex; align-items: center; gap: 4px; font-weight: 500;">
+                        🔍 Click to zoom
+                    </div>
+                   </div>`
+                : '';
+            return `
+            <div style="border:1px solid var(--border-color); border-radius:12px; padding:1.25rem; background:var(--bg-primary);">
+                <div style="color:#f59e0b; font-size:1.2rem;">${stars}</div>
+                <h4 style="margin:0.4rem 0 0.1rem; color:var(--text-primary);">${r.customer_name}</h4>
+                <span style="font-size:0.8rem; color:var(--text-secondary);">Verified Buyer</span>
+                ${textHtml}
+                ${imgHtml}
+            </div>`;
+        }).join('');
+    }
+
+    function closeAllReviewsModal() {
+        document.getElementById('all-reviews-modal').style.display = 'none';
+    }
+
+    // Close modal on background click
+    document.getElementById('all-reviews-modal').addEventListener('click', function(e) {
+        if (e.target === this) closeAllReviewsModal();
+    });
+
+    // Lightbox Modal Functions
+    function openLightbox(src) {
+        const lightbox = document.getElementById('screenshot-lightbox');
+        const img = document.getElementById('lightbox-img');
+        if (lightbox && img) {
+            img.src = src;
+            lightbox.style.display = 'flex';
+            setTimeout(() => {
+                lightbox.style.opacity = '1';
+            }, 10);
+        }
+    }
+
+    function closeLightbox() {
+        const lightbox = document.getElementById('screenshot-lightbox');
+        if (lightbox) {
+            lightbox.style.opacity = '0';
+            setTimeout(() => {
+                lightbox.style.display = 'none';
+            }, 250);
+        }
+    }
+
+    // Load dynamic reviews after page loads
+    document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(loadHomeReviews, 800);
+        
+        // Setup Lightbox Close on Background Click
+        const lightbox = document.getElementById('screenshot-lightbox');
+        if (lightbox) {
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === this) closeLightbox();
+            });
+        }
+    });
+    </script>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <h2>Join the MS Cosmetics Crew</h2>
+        <p>Get 15% off your first order and stay updated via our newsletter.</p>
+        <div class="newsletter-form">
+            <input type="email" id="newsletter-email" placeholder="your@email.com">
+            <button onclick="handleNewsletterSubscribe()">Subscribe</button>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content container">
+            <div class="footer-col" style="flex:2;">
+                <h4 class="logo">MS <span>COSMETICS</span></h4>
+                <p class="text-sm text-secondary" style="max-width: 250px; line-height: 1.6; margin-top: 1rem;">
+                    Creating beautiful daily staples for all stages in life while maintaining fun and playful patterns.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="men.html">Men's Collection</a></li>
+                    <li><a href="women.html">Women's Collection</a></li>
+                    <li><a href="kids.html">Kid's Corner</a></li>
+                    <li><a href="cosmetics.html">Beauty Line</a></li>
+                    <li><a href="electronics.html">Electronics</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="sustainability.html">Sustainability</a></li>
+                    <li><a href="returns.html">Returns</a></li>
+                    <li><a href="delivery.html">Delivery</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Social Media</h4>
+                <div class="social-links">
+                    <a href="https://facebook.com/" target="_blank" title="Facebook">
+                        <svg fill="currentColor" viewBox="0 0 24 24" width="20" height="20"><path d="M12 2.04c-5.5 0-10 4.48-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.54-4.5-10.02-10-10.02z"/></svg>
+                    </a>
+                    <a href="https://instagram.com/" target="_blank" title="Instagram">
+                        <svg fill="currentColor" viewBox="0 0 24 24" width="20" height="20"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.4 5.6 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.6 18.4 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 .12-.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+                    </a>
+                    <a href="https://youtube.com/" target="_blank" title="YouTube">
+                        <svg fill="currentColor" viewBox="0 0 24 24" width="20" height="20"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM9.5 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+                    </a>
+                    <a href="https://tiktok.com/" target="_blank" title="TikTok">
+                        <svg fill="currentColor" viewBox="0 0 24 24" width="20" height="20"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2025 MS Cosmetics. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/8801234567890" target="_blank" class="floating-whatsapp">
+        <svg fill="#fff" viewBox="0 0 24 24" width="35px" height="35px"><path d="M11.99 2C6.47 2 2 6.48 2 12c0 1.76.46 3.42 1.25 4.89L2 22l5.24-1.18c1.43.74 3.05 1.18 4.75 1.18 5.52 0 10-4.48 10-10S17.51 2 11.99 2zm0 18.17c-1.46 0-2.87-.38-4.13-1.07l-.3-.16-3.07.7.83-2.95-.19-.3C4.38 15.06 4 13.58 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8.01 8zM16.3 14.8c-.24-.12-1.4-.69-1.62-.77-.21-.08-.37-.12-.52.12-.15.24-.61.77-.75.93-.14.16-.28.18-.52.06-.24-.12-1-.37-1.91-1.18-.7-.63-1.18-1.41-1.32-1.65-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.52-1.26-.71-1.72-.19-.46-.38-.4-.52-.41-.14-.01-.3-.01-.46-.01-.16 0-.41.06-.63.3-.22.24-.85.83-.85 2.03 0 1.2.87 2.36.99 2.52.12.16 1.7 2.62 4.14 3.67.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.48-.07 1.4-.57 1.6-1.12.19-.55.19-1.02.13-1.12-.06-.11-.22-.17-.46-.29z"/></svg>
+    </a>
+
+    <!-- Lightbox Modal for Screenshots -->
+    <div id="screenshot-lightbox" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:10000; justify-content:center; align-items:center; opacity:0; transition:opacity 0.25s ease;">
+        <div style="position:relative; max-width:90%; max-height:90%; display:flex; flex-direction:column; align-items:center;">
+            <button onclick="closeLightbox()" style="position:absolute; top:-45px; right:0; background:transparent; border:none; color:white; font-size:2.5rem; cursor:pointer; line-height:1;">&times;</button>
+            <img id="lightbox-img" src="" style="max-width:100%; max-height:80vh; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.5); object-fit:contain;">
+        </div>
+    </div>
+
+</body>
+</html>

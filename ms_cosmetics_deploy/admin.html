@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - MS Cosmetics</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Roboto:wght@400;700&family=Open+Sans:wght@400;700&family=Merriweather:wght@400;700&family=Poppins:wght@400;600&family=Playfair+Display:wght@400;700&family=Inter:wght@400;600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- Login Overlay -->
+    <div id="login-overlay">
+        <div class="login-box">
+            <h2>Admin Area</h2>
+            <p>Please log in to continue.</p>
+            <input type="text" id="admin-user" placeholder="Username (Default: Admin)">
+            <input type="password" id="admin-pass" placeholder="Password (Default: 12)">
+            <button onclick="login()">Login</button>
+            <p id="login-error">Incorrect Username or Password!</p>
+        </div>
+    </div>
+
+    <!-- Admin Wrapper -->
+    <div id="admin-wrapper" style="display: none;">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2>ms Cosmetics</h2>
+                <p>Admin Panel</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" onclick="showView('dashboard-view')" class="active" id="nav-dashboard-view"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a href="#" onclick="showView('products-view')" id="nav-products-view"><i data-lucide="package"></i> Products</a>
+                <a href="#" onclick="showView('orders-view')" id="nav-orders-view"><i data-lucide="shopping-cart"></i> Orders</a>
+                <a href="#" onclick="showView('flash-sale-view')" id="nav-flash-sale-view"><i data-lucide="zap"></i> Flash Sale Config</a>
+                <a href="#" onclick="showView('social-view')" id="nav-social-view"><i data-lucide="share-2"></i> Social Links</a>
+                <a href="#" onclick="showView('account-view')" id="nav-account-view"><i data-lucide="user-cog"></i> Account Info</a>
+                <a href="#" onclick="logout()" style="margin-top:auto;"><i data-lucide="log-out"></i> Logout</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <h3>Welcome, Admin</h3>
+                <div class="topbar-actions">
+                    <button class="btn-primary" onclick="showView('upload-view')"><i data-lucide="plus"></i> Add Product</button>
+                </div>
+            </header>
+
+            <div class="content-area">
+                
+                <!-- Dashboard View -->
+                <div id="dashboard-view" class="view active">
+                    <h2>Overview</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i data-lucide="shopping-bag"></i></div>
+                            <div>
+                                <h4>Total Sales</h4>
+                                <h3>৳ 1,45,500</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i data-lucide="package"></i></div>
+                            <div>
+                                <h4>Total Orders</h4>
+                                <h3>128</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i data-lucide="users"></i></div>
+                            <div>
+                                <h4>Customers</h4>
+                                <h3>340</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-orders">
+                        <h3>Recent Orders</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>#1024</td><td>Rahim Uddin</td><td>Oct 20, 2023</td><td>৳2,500</td><td><span class="status success">Completed</span></td></tr>
+                                <tr><td>#1025</td><td>Jannatul Ferdous</td><td>Oct 21, 2023</td><td>৳4,200</td><td><span class="status warning">Processing</span></td></tr>
+                                <tr><td>#1026</td><td>Abdul Karim</td><td>Oct 22, 2023</td><td>৳1,800</td><td><span class="status warning">Processing</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Products View -->
+                <div id="products-view" class="view">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 2rem;">
+                        <h2>Product List</h2>
+                        <button class="btn-primary" onclick="showView('upload-view')">Upload Product</button>
+                    </div>
+                    <table class="data-table" id="product-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Product Name</th>
+                                <th>Price</th>
+                                <th>Category</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="product-list-body">
+                            <!-- Dynamic Products will populate here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Orders View (Existing) -->
+                <div id="orders-view" class="view">
+                    <h2>Order Management</h2>
+                    <p style="color:var(--text-secondary); margin-bottom: 2rem;">Manage all your customer orders here.</p>
+                    <table class="data-table">
+                        <thead><tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody>
+                            <tr><td>#1024</td><td>Rahim Uddin</td><td>Oct 20, 2023</td><td>৳2,500</td><td><span class="status success">Completed</span></td><td><button class="btn-small">View</button></td></tr>
+                            <tr><td>#1025</td><td>Jannatul Ferdous</td><td>Oct 21, 2023</td><td>৳4,200</td><td><span class="status warning">Processing</span></td><td><button class="btn-small">View</button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Flash Sale Config View -->
+                <div id="flash-sale-view" class="view">
+                    <h2>Flash Sale Settings</h2>
+                    <p style="color:var(--text-secondary); margin-bottom: 2rem;">Configure the active Flash Sale offer and countdown timer.</p>
+                    <div style="max-width: 600px; background: white; padding: 2rem; border-radius: 8px; border: 1px solid var(--border);">
+                        
+                        <div class="form-group" style="display:flex; align-items:center; gap: 1rem;">
+                            <label style="margin-bottom:0;">Activate Flash Sale:</label>
+                            <input type="checkbox" id="manage-fs-active" style="width:20px; height:20px;">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>End Date & Time</label>
+                            <input type="datetime-local" id="manage-fs-datetime" class="form-control" style="width:100%;">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Discount Percentage (%)</label>
+                            <input type="number" id="manage-fs-discount" class="form-control" style="width:100%;" placeholder="e.g. 15">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Assigned Flash Sale Product</label>
+                            <select id="manage-fs-product" class="form-control" style="width:100%;">
+                                <option value="">-- Let customer shop everything --</option>
+                                <!-- Populated dynamically -->
+                            </select>
+                            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.5rem;">The "Grab the Offer" button will directly open this product.</p>
+                        </div>
+                        
+                        <button class="btn-primary" onclick="adminSaveFlashSale()">Save Flash Sale Setup</button>
+                    </div>
+                </div>
+
+                <!-- Social Links View -->
+                <div id="social-view" class="view">
+                    <h2>Social Media Links</h2>
+                    <p style="color:var(--text-secondary); margin-bottom: 2rem;">Configure where the social media and WhatsApp icons redirect to.</p>
+                    <div style="max-width: 700px; display:flex; flex-direction:column; gap:1.5rem;">
+                        
+                        <!-- Facebook -->
+                        <div style="display:flex; gap:1rem; align-items:flex-end;">
+                            <div class="form-group" style="flex:1; margin-bottom:0;">
+                                <label><i data-lucide="facebook"></i> Facebook URL</label>
+                                <input type="url" id="social-fb" class="form-control" style="width:100%;" placeholder="https://facebook.com/yourpage">
+                            </div>
+                            <button class="btn-primary" onclick="adminSaveSocial('social-fb', 'Facebook')">Save</button>
+                        </div>
+
+                        <!-- Instagram -->
+                        <div style="display:flex; gap:1rem; align-items:flex-end;">
+                            <div class="form-group" style="flex:1; margin-bottom:0;">
+                                <label><i data-lucide="instagram"></i> Instagram URL</label>
+                                <input type="url" id="social-ig" class="form-control" style="width:100%;" placeholder="https://instagram.com/yourpage">
+                            </div>
+                            <button class="btn-primary" onclick="adminSaveSocial('social-ig', 'Instagram')">Save</button>
+                        </div>
+
+                        <!-- YouTube -->
+                        <div style="display:flex; gap:1rem; align-items:flex-end;">
+                            <div class="form-group" style="flex:1; margin-bottom:0;">
+                                <label><i data-lucide="youtube"></i> YouTube URL</label>
+                                <input type="url" id="social-yt" class="form-control" style="width:100%;" placeholder="https://youtube.com/@yourchannel">
+                            </div>
+                            <button class="btn-primary" onclick="adminSaveSocial('social-yt', 'YouTube')">Save</button>
+                        </div>
+
+                        <!-- TikTok -->
+                        <div style="display:flex; gap:1rem; align-items:flex-end;">
+                            <div class="form-group" style="flex:1; margin-bottom:0;">
+                                <label>TikTok URL</label>
+                                <input type="url" id="social-tt" class="form-control" style="width:100%;" placeholder="https://tiktok.com/@yourpage">
+                            </div>
+                            <button class="btn-primary" onclick="adminSaveSocial('social-tt', 'TikTok')">Save</button>
+                        </div>
+
+                        <!-- WhatsApp -->
+                        <div style="display:flex; gap:1rem; align-items:flex-end;">
+                            <div class="form-group" style="flex:1; margin-bottom:0;">
+                                <label>WhatsApp Number</label>
+                                <input type="tel" id="social-wa" class="form-control" style="width:100%;" placeholder="e.g. 8801234567890">
+                            </div>
+                            <button class="btn-primary" style="background:#25D366;" onclick="adminSaveSocial('social-wa', 'WhatsApp')">Save WhatsApp</button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Account Info Settings View -->
+                <div id="account-view" class="view">
+                    <h2>Account Settings</h2>
+                    <p style="color:var(--text-secondary); margin-bottom: 2rem;">Change your admin login credentials.</p>
+                    <div style="max-width: 500px; background: white; padding: 2rem; border-radius: 8px; border: 1px solid var(--border);">
+                        <div class="form-group">
+                            <label>New Username</label>
+                            <input type="text" id="manage-username" class="form-control" style="width:100%;" placeholder="e.g. Admin">
+                        </div>
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password" id="manage-password" class="form-control" style="width:100%;" placeholder="e.g. 12">
+                        </div>
+                        <button class="btn-primary" onclick="adminSaveAccount()">Update Login Info</button>
+                    </div>
+                </div>
+
+                <!-- Upload Product View -->
+                <div id="upload-view" class="view">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 2rem;">
+                        <h2>Add New Product</h2>
+                        <button class="btn-secondary" onclick="showView('products-view')">Back to Products</button>
+                    </div>
+                    
+                    <div class="edit-layout">
+                        <!-- Left Col: Main WP Editor -->
+                        <div class="edit-main">
+                            <input type="text" id="prod-title" class="wp-title-input" placeholder="Add title">
+                            
+                            <!-- Rich Text Editor Toolbar -->
+                            <div class="rt-toolbar">
+                                <select onchange="execCmd('fontName', this.value)" class="rt-select">
+                                    <option value="Outfit">Outfit</option>
+                                    <option value="Roboto">Roboto</option>
+                                    <option value="Open Sans">Open Sans</option>
+                                    <option value="Merriweather">Merriweather</option>
+                                    <option value="Poppins">Poppins</option>
+                                    <option value="Playfair Display">Playfair Display</option>
+                                    <option value="Inter">Inter</option>
+                                    <option value="Montserrat">Montserrat</option>
+                                    <option value="Arial">Arial</option>
+                                </select>
+                                <select onchange="execCmd('fontSize', this.value)" class="rt-select">
+                                    <option value="3">Normal Size</option>
+                                    <option value="1">Very Small</option>
+                                    <option value="2">Small</option>
+                                    <option value="4">Medium</option>
+                                    <option value="5">Large</option>
+                                    <option value="6">Huge</option>
+                                </select>
+                                <button onclick="execCmd('bold')"><b>B</b></button>
+                                <button onclick="execCmd('italic')"><i>I</i></button>
+                                <button onclick="execCmd('underline')"><u>U</u></button>
+                                <button onclick="execCmd('justifyLeft')"><i data-lucide="align-left"></i></button>
+                                <button onclick="execCmd('justifyCenter')"><i data-lucide="align-center"></i></button>
+                                <button onclick="execCmd('insertUnorderedList')"><i data-lucide="list"></i></button>
+                            </div>
+                            <!-- Rich Text Area -->
+                            <div class="rt-editor" id="prod-desc" contenteditable="true">
+                                <p>Write your product description here...</p>
+                            </div>
+                            
+                            <div class="form-group" style="margin-top: 2rem;">
+                                <label>Multiple Images Upload</label>
+                                <div class="image-upload-box">
+                                    <i data-lucide="upload-cloud" style="width:40px; height:40px; margin-bottom:1rem; color:#888;"></i>
+                                    <p>Drag & drop images here, or click to select</p>
+                                    <input type="file" id="prod-images" multiple accept="image/*" style="opacity:0; position:absolute; top:0; left:0; width:100%; height:100%; cursor:pointer;">
+                                </div>
+                                <div id="image-preview-container" style="display:flex; gap:1rem; margin-top:1rem; flex-wrap:wrap;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Right Col: Attributes -->
+                        <div class="edit-sidebar">
+                            <div class="sidebar-box">
+                                <h3>Publish</h3>
+                                <button class="btn-primary" style="width:100%; margin-top:1rem;" onclick="saveProduct()">Publish Product</button>
+                            </div>
+                            
+                            <div class="sidebar-box">
+                                <h3>Product Details</h3>
+                                <div class="form-group">
+                                    <label>Price (৳)</label>
+                                    <input type="number" id="prod-price" class="form-control" placeholder="1500" style="width:100%">
+                                </div>
+                                <div class="form-group">
+                                    <label>Category</label>
+                                    <select id="prod-category" class="form-control" style="width:100%">
+                                        <option value="Men">Men</option>
+                                        <option value="Women">Women</option>
+                                        <option value="Kids">Kids</option>
+                                        <option value="Cosmetics">Cosmetics</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="sidebar-box">
+                                <h3>Attributes</h3>
+                                <div class="form-group">
+                                    <label>Available Sizes</label>
+                                    <div class="size-options" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                                        <label style="border:1px solid var(--border); padding:0.3rem 0.6rem; border-radius:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" value="XS" class="size-cb"> XS</label>
+                                        <label style="border:1px solid var(--border); padding:0.3rem 0.6rem; border-radius:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" value="S" class="size-cb"> S</label>
+                                        <label style="border:1px solid var(--border); padding:0.3rem 0.6rem; border-radius:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" value="M" class="size-cb"> M</label>
+                                        <label style="border:1px solid var(--border); padding:0.3rem 0.6rem; border-radius:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" value="L" class="size-cb"> L</label>
+                                        <label style="border:1px solid var(--border); padding:0.3rem 0.6rem; border-radius:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" value="XL" class="size-cb"> XL</label>
+                                        <label style="border:1px solid var(--border); padding:0.3rem 0.6rem; border-radius:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" value="XXL" class="size-cb"> XXL</label>
+                                        <label style="border:1px solid var(--border); padding:0.3rem 0.6rem; border-radius:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" value="3XL" class="size-cb"> 3XL</label>
+                                        <label style="border:1px solid var(--border); padding:0.3rem 0.6rem; border-radius:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" value="Free Size" class="size-cb"> Free Size</label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Colors</label>
+                                    <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1rem;">Select the colors available for this product.</p>
+                                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1rem;" id="easy-colors">
+                                        <!-- Predefined colors -->
+                                        <div class="easy-color-btn" style="background:#ef4444;" title="Red" onclick="addColor('#ef4444')"></div>
+                                        <div class="easy-color-btn" style="background:#3b82f6;" title="Blue" onclick="addColor('#3b82f6')"></div>
+                                        <div class="easy-color-btn" style="background:#22c55e;" title="Green" onclick="addColor('#22c55e')"></div>
+                                        <div class="easy-color-btn" style="background:#eab308;" title="Yellow" onclick="addColor('#eab308')"></div>
+                                        <div class="easy-color-btn" style="background:#000000;" title="Black" onclick="addColor('#000000')"></div>
+                                        <div class="easy-color-btn" style="background:#ffffff; border:1px solid #ccc;" title="White" onclick="addColor('#ffffff')"></div>
+                                        <div class="easy-color-btn" style="background:#db2777;" title="Pink" onclick="addColor('#db2777')"></div>
+                                        <div class="easy-color-btn" style="background:#a855f7;" title="Purple" onclick="addColor('#a855f7')"></div>
+                                        <div class="easy-color-btn" style="background:#f97316;" title="Orange" onclick="addColor('#f97316')"></div>
+                                        <div class="easy-color-btn" style="background:#78350f;" title="Brown" onclick="addColor('#78350f')"></div>
+                                        <div class="easy-color-btn" style="background:#64748b;" title="Gray" onclick="addColor('#64748b')"></div>
+                                    </div>
+                                    <div id="color-list" style="display:flex; gap:0.5rem; flex-wrap:wrap; background:#f8fafc; padding:0.5rem; border-radius:6px; min-height:40px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

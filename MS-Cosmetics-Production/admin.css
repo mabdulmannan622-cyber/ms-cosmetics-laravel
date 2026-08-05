@@ -1,0 +1,80 @@
+:root {
+    --bg-main: #f0f2f5;
+    --bg-white: #ffffff;
+    --sidebar-bg: #1e293b;
+    --sidebar-hover: #334155;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --text-main: #334155;
+    --text-muted: #64748b;
+    --text-light: #f8fafc;
+    --border: #e2e8f0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+body { background: var(--bg-main); color: var(--text-main); }
+
+/* Login Box */
+#login-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.login-box { background: var(--bg-white); padding: 3rem; border-radius: 12px; text-align: center; width: 100%; max-width: 400px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+.login-box h2 { margin-bottom: 0.5rem; font-size: 2rem; }
+.login-box p { color: var(--text-muted); margin-bottom: 2rem; }
+.login-box input { width: 100%; padding: 1rem; margin-bottom: 1rem; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; outline: none; }
+.login-box button { width: 100%; background: var(--sidebar-bg); color: white; padding: 1rem; border: none; border-radius: 8px; font-size: 1.1rem; cursor: pointer; transition: 0.3s; }
+.login-box button:hover { background: var(--sidebar-hover); }
+#login-error { color: #ef4444; margin-top: 1rem; display: none; font-weight: 600; }
+
+/* Wrapper & Layout */
+#admin-wrapper { display: flex; min-height: 100vh; }
+.sidebar { width: 260px; background: var(--sidebar-bg); color: var(--text-light); display: flex; flex-direction: column; }
+.sidebar-logo { padding: 2rem 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.sidebar-nav { flex: 1; padding: 1.5rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.sidebar-nav a { color: #cbd5e1; text-decoration: none; padding: 1rem 1.5rem; display: flex; align-items: center; gap: 1rem; transition: 0.2s; border-left: 4px solid transparent; }
+.sidebar-nav a:hover, .sidebar-nav a.active { background: var(--sidebar-hover); color: white; border-left-color: var(--primary); }
+
+.main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.topbar { background: var(--bg-white); padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+.content-area { padding: 2rem; overflow-y: auto; flex: 1; }
+.view { display: none; }
+.view.active { display: block; animation: fadeIn 0.3s ease; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Buttons & Inputs */
+.btn-primary { background: var(--primary); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer; font-size: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-secondary { background: var(--bg-white); color: var(--text-main); border: 1px solid var(--border); padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+.btn-small { padding: 0.3rem 0.8rem; font-size: 0.85rem; border-radius: 4px; border: 1px solid var(--border); cursor: pointer; background: white; }
+.btn-danger { background: #fee2e2; color: #ef4444; border: none; padding: 0.3rem 0.8rem; font-size: 0.85rem; border-radius: 4px; cursor: pointer; }
+.form-control { padding: 0.6rem; border: 1px solid var(--border); border-radius: 6px; outline: none; }
+
+/* Dashboard elements */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+.stat-card { background: var(--bg-white); padding: 1.5rem; border-radius: 12px; display: flex; align-items: center; gap: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.stat-icon { background: #e0f2fe; color: var(--primary); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.stat-icon i { width: 28px; height: 28px; }
+
+/* Tables */
+.data-table { width: 100%; border-collapse: collapse; background: var(--bg-white); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.data-table th, .data-table td { padding: 1.2rem 1.5rem; text-align: left; border-bottom: 1px solid var(--border); }
+.data-table th { background: #f8fafc; font-weight: 600; color: var(--text-muted); }
+.status { padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+.status.success { background: #dcfce7; color: #166534; }
+.status.warning { background: #fef9c3; color: #854d0e; }
+
+/* WP-like Editor Layout */
+.edit-layout { display: grid; grid-template-columns: 2.5fr 1fr; gap: 2rem; }
+.wp-title-input { width: 100%; font-size: 2rem; padding: 1rem 0; border: none; border-bottom: 2px solid var(--border); background: transparent; outline: none; font-weight: 700; margin-bottom: 1.5rem; }
+.rt-toolbar { background: white; border: 1px solid var(--border); border-bottom: none; display: flex; gap: 0.5rem; padding: 0.5rem; border-top-left-radius: 8px; border-top-right-radius: 8px; align-items: center;}
+.rt-toolbar button, .rt-select { padding: 0.5rem; background: transparent; border: 1px solid transparent; cursor: pointer; border-radius: 4px; display: flex; align-items: center; }
+.rt-toolbar button:hover { background: var(--bg-main); border-color: var(--border); }
+.rt-select { border: 1px solid var(--border); height: 32px; }
+.rt-editor { background: white; border: 1px solid var(--border); min-height: 400px; padding: 1.5rem; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; outline: none; font-size: 1.1rem; line-height: 1.6; }
+.sidebar-box { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
+.sidebar-box h3 { margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; font-size: 1.1rem; }
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-muted); }
+.image-upload-box { border: 2px dashed var(--border); border-radius: 8px; padding: 3rem; text-align: center; position: relative; background: var(--bg-white); transition: 0.2s; }
+.image-upload-box:hover { border-color: var(--primary); background: #f8fafc; }
+.easy-color-btn { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; transition: transform 0.2s; }
+.easy-color-btn:hover { transform: scale(1.1); box-shadow: 0 2px 5px rgba(0,0,0,0.2); }

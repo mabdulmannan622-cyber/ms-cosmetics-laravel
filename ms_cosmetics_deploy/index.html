@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MS Cosmetics - Home</title>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Home Specific Styles */
+        .hero-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 4rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+        }
+        [data-theme="dark"] .hero-section {
+            background: linear-gradient(135deg, #1c2128 0%, #2a313c 100%);
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--text-primary);
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+        .hero-images {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            position: relative;
+        }
+        .hero-image-main {
+            width: 300px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        .category-circles {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            padding: 3rem 5%;
+        }
+        .cat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .cat-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .cat-item:hover .cat-circle {
+            border-color: var(--brand-primary);
+            transform: scale(1.05);
+        }
+        .cat-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .flash-sale {
+            background-color: var(--brand-primary);
+            color: white;
+            padding: 2rem 5%;
+            border-radius: 40px;
+            margin: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .flash-sale h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .btn-white {
+            background-color: white;
+            color: var(--brand-primary);
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2rem;
+            margin-top: 4rem;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .kids-corner-bg {
+            background-color: rgba(245, 230, 230, 0.5);
+            padding: 4rem 5%;
+            margin-top: 4rem;
+        }
+        [data-theme="dark"] .kids-corner-bg {
+            background-color: rgba(60, 40, 40, 0.2);
+        }
+
+        .newsletter {
+            background-color: #5B403D; /* Brownish from image */
+            color: white;
+            padding: 4rem 5%;
+            border-radius: 20px;
+            margin: 4rem 5%;
+            text-align: center;
+        }
+        [data-theme="dark"] .newsletter {
+            background-color: #3e2825;
+        }
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 2rem auto 0;
+            background-color: rgba(0,0,0,0.3);
+            border-radius: 30px;
+            padding: 0.5rem;
+        }
+        .newsletter-form input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            color: white;
+        }
+        .newsletter-form input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        .newsletter-form button {
+            background-color: var(--brand-primary);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">ms Cosmetics</a>
+        <ul class="nav-links">
+            <li><a href="men.html">Men</a></li>
+            <li><a href="women.html">Women</a></li>
+            <li><a href="kids.html">Kids</a></li>
+            <li><a href="cosmetics.html">Cosmetics</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="search-bar">
+                <i data-lucide="search"></i>
+                <input type="text" placeholder="Search here...">
+            </div>
+            <button class="icon-btn" id="theme-toggle">
+                <i data-lucide="moon" id="theme-icon"></i>
+            </button>
+            <button class="icon-btn">
+                <i data-lucide="user"></i>
+            </button>
+            <a href="cart.html" class="icon-btn">
+                <i data-lucide="shopping-bag"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section-banner" style="width: 100%; border-bottom: 1px solid var(--border-color); font-size: 0; line-height: 0;">
+        <picture>
+            <!-- Mobile Image -->
+            <source media="(max-width: 768px)" srcset="assets/hero-mobile.jpeg">
+            <!-- Desktop Image -->
+            <img src="assets/hero-desktop.jpeg" alt="MS Cosmetics Hero Banner" style="width: 100%; height: auto; display: block; object-fit: cover; max-height: 80vh;">
+        </picture>
+    </section>
+
+    <!-- Categories -->
+    <section class="category-circles">
+        <div class="cat-item">
+            <div class="cat-circle"><img src="assets/mens_shirt.png" alt="Men"></div>
+            <span>Men</span>
+        </div>
+        <div class="cat-item">
+            <div class="cat-circle"><img src="assets/coral_dress.png" alt="Women"></div>
+            <span>Women</span>
+        </div>
+        <div class="cat-item">
+            <div class="cat-circle" style="background:#e8f0fe;"><img src="assets/mens_shirt.png" alt="Kids"></div>
+            <span>Kids</span>
+        </div>
+        <div class="cat-item">
+            <div class="cat-circle"><img src="assets/cosmetics_jar.png" alt="Cosmetics"></div>
+            <span>Cosmetics</span>
+        </div>
+    </section>
+
+    <!-- Flash Sale -->
+    <div class="flash-sale" id="flash-sale-container" style="position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem;">
+        <div id="flash-badge" style="position: absolute; top: -15px; left: 2rem; background: #e53935; color: white; padding: 0.5rem 1.5rem; border-radius: 20px; font-weight: bold; transform: rotate(-5deg); box-shadow: 0 4px 6px rgba(0,0,0,0.2);">15% OFF</div>
+        
+        <div style="flex: 1;">
+            <h2 id="flash-sale-header" style="font-size: 2.5rem; margin-bottom: 0.5rem;">FLASH SALE!</h2>
+            <p id="flash-sale-desc" style="opacity: 0.9; margin-bottom: 1.5rem; font-size: 1.1rem;">Buy now and get an exclusive discount. Hurry up, time is running out!</p>
+            
+            <!-- Countdown Timer -->
+            <div id="countdown-timer" style="display: flex; gap: 1rem; font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: bold;">
+                <div style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 8px; text-align: center; min-width: 70px;">
+                    <span id="cd-days">00</span><div style="font-size: 0.8rem; font-weight: normal; margin-top: 5px;">Days</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 8px; text-align: center; min-width: 70px;">
+                    <span id="cd-hours">00</span><div style="font-size: 0.8rem; font-weight: normal; margin-top: 5px;">Hours</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 8px; text-align: center; min-width: 70px;">
+                    <span id="cd-mins">00</span><div style="font-size: 0.8rem; font-weight: normal; margin-top: 5px;">Mins</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 8px; text-align: center; min-width: 70px;">
+                    <span id="cd-secs">00</span><div style="font-size: 0.8rem; font-weight: normal; margin-top: 5px;">Secs</div>
+                </div>
+            </div>
+        </div>
+        <button class="btn-white" onclick="window.location.href='product.html'" style="padding: 1rem 2.5rem; font-size: 1.1rem; font-weight: bold; border-radius: 50px; cursor: pointer; white-space: nowrap;">Grab the Offer</button>
+    </div>
+
+    <!-- New Arrivals -->
+    <section class="container">
+        <div class="section-header">
+            <h2 class="h2">New Arrivals</h2>
+            <a href="#" class="text-brand">View All -></a>
+        </div>
+        <div class="product-grid" id="category-grid">
+            <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                <img src="assets/mens_shirt.png" alt="Mint Green Dress Shirt" class="product-image">
+                <h3 class="product-title">Mint Green Dress Shirt</h3>
+                <p class="product-price">৳2400</p>
+                <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+            <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                <img src="assets/cosmetics_jar.png" alt="Twilight Eye Palette" class="product-image">
+                <h3 class="product-title">Twilight Eye Palette</h3>
+                <p class="product-price">৳1800</p>
+                <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+            <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                <img src="assets/coral_dress.png" alt="Coral Straw Sun Hat" class="product-image">
+                <h3 class="product-title">Coral Straw Sun Hat</h3>
+                <p class="product-price">৳2800</p>
+                <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+            <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                <img src="assets/cosmetics_jar.png" alt="Ceremonial Clay Mask" class="product-image">
+                <h3 class="product-title">Ceremonial Clay Mask</h3>
+                <p class="product-price">৳1200</p>
+                <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Women's Fashion -->
+    <section class="container" id="women">
+        <div class="section-header">
+            <h2 class="h2">Women's Fashion</h2>
+            <a href="product.html" class="text-brand">Show Collection -></a>
+        </div>
+        <div class="product-grid">
+            <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                <img src="assets/coral_dress.png" alt="Violet Blooms Dress" class="product-image">
+                <h3 class="product-title">Violet Blooms Dress</h3>
+                <p class="product-price">৳2600</p>
+                <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+            <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                <img src="assets/mens_shirt.png" alt="Ivory Silk Coord" class="product-image">
+                <h3 class="product-title">Ivory Silk Coord</h3>
+                <p class="product-price">৳3400</p>
+                <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+            <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                <img src="assets/coral_dress.png" alt="Silver Woven Tote" class="product-image">
+                <h3 class="product-title">Silver Woven Tote</h3>
+                <p class="product-price">৳1500</p>
+                <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+            <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                <img src="assets/cosmetics_jar.png" alt="Radiant Heart Earrings" class="product-image">
+                <h3 class="product-title">Radiant Heart Earrings</h3>
+                <p class="product-price">৳600</p>
+                <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Men's Essentials -->
+    <section class="container" id="men">
+        <div class="section-header">
+            <h2 class="h2">Men's Essentials</h2>
+            <a href="product.html" class="text-brand">Explore More -></a>
+        </div>
+        <div class="product-grid">
+            <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                <img src="assets/mens_shirt.png" alt="Polo Collar Shirt" class="product-image">
+                <h3 class="product-title">Polo Collar Shirt</h3>
+                <p class="product-price">৳1800</p>
+                <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+            <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                <img src="assets/mens_shirt.png" alt="Blue Chino Pants" class="product-image">
+                <h3 class="product-title">Blue Chino Pants</h3>
+                <p class="product-price">৳2200</p>
+                <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+            <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                <img src="assets/coral_dress.png" alt="Olive Leather Wallet" class="product-image">
+                <h3 class="product-title">Olive Leather Wallet</h3>
+                <p class="product-price">৳1200</p>
+                <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+            <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                <img src="assets/mens_shirt.png" alt="Casual Light Pullover" class="product-image">
+                <h3 class="product-title">Casual Light Pullover</h3>
+                <p class="product-price">৳2600</p>
+                <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kids Corner -->
+    <div class="kids-corner-bg" id="kids">
+        <section class="container" style="text-align: center;">
+            <h2 class="h2" style="margin-bottom: 0.5rem; color: #8c524b;">The Kids Corner</h2>
+            <p style="margin-bottom: 3rem; color: var(--text-secondary);">Fun, comfortable clothes for the little ones.</p>
+            <div class="product-grid" style="text-align: left;">
+                <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                    <img src="assets/mens_shirt.png" alt="Mini Striped T-Shirt" class="product-image">
+                    <h3 class="product-title">Mini Striped T-Shirt</h3>
+                    <p class="product-price">৳800</p>
+                    <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+                </div>
+                <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                    <img src="assets/coral_dress.png" alt="Playground Skort" class="product-image">
+                    <h3 class="product-title">Playground Skort</h3>
+                    <p class="product-price">৳1100</p>
+                    <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+                </div>
+                <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                    <img src="assets/coral_dress.png" alt="Lilac Play Dress" class="product-image">
+                    <h3 class="product-title">Lilac Play Dress</h3>
+                    <p class="product-price">৳1400</p>
+                    <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+                </div>
+                <div class="product-card" style="cursor: pointer;" onclick="window.location.href='product.html'">
+                    <img src="assets/mens_shirt.png" alt="Comfy Soft Sneakers" class="product-image">
+                    <h3 class="product-title">Comfy Soft Sneakers</h3>
+                    <p class="product-price">৳1800</p>
+                    <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+                </div>
+            </div>
+            <div style="margin-top: 3rem;">
+                <button class="btn-primary" onclick="window.location.href='product.html'">Shop Toddler</button>
+                <button class="btn-outline" style="border-color: #8c524b; color: #8c524b;" onclick="window.location.href='product.html'">Shop Juniors</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Beauty & Cosmetics -->
+    <section class="container" id="cosmetics" style="margin-bottom: 4rem;">
+        <div class="section-header" style="justify-content: center; margin-top: 5rem; margin-bottom: 3rem;">
+            <h2 class="h2">Beauty & Cosmetics</h2>
+        </div>
+        <div class="product-grid">
+            <div class="product-card" style="cursor: pointer; background-color: #1A1A1A; color: white; border: none;" onclick="window.location.href='product.html'">
+                <img src="assets/cosmetics_jar.png" alt="Dewy Glow Serum" class="product-image">
+                <h3 class="product-title">Dewy Glow Serum</h3>
+                <p class="product-price">৳2100</p>
+                <button class="btn-add-bag" style="background-color: #333; color: white;" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+            <div class="product-card" style="cursor: pointer; background-color: #1A1A1A; color: white; border: none;" onclick="window.location.href='product.html'">
+                <img src="assets/cosmetics_jar.png" alt="Velvet Finish Lips" class="product-image">
+                <h3 class="product-title">Velvet Finish Lips</h3>
+                <p class="product-price">৳1200</p>
+                <button class="btn-add-bag" style="background-color: #333; color: white;" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+            <div class="product-card" style="cursor: pointer; background-color: #1A1A1A; color: white; border: none;" onclick="window.location.href='product.html'">
+                <img src="assets/cosmetics_jar.png" alt="Night Clay Balm" class="product-image">
+                <h3 class="product-title">Night Clay Balm</h3>
+                <p class="product-price">৳1800</p>
+                <button class="btn-add-bag" style="background-color: #333; color: white;" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+            <div class="product-card" style="cursor: pointer; background-color: #1A1A1A; color: white; border: none;" onclick="window.location.href='product.html'">
+                <img src="assets/cosmetics_jar.png" alt="Bamboo Body Oil" class="product-image">
+                <h3 class="product-title">Bamboo Body Oil</h3>
+                <p class="product-price">৳1600</p>
+                <button class="btn-add-bag" style="background-color: #333; color: white;" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="container" style="margin-bottom: 5rem; text-align: center;">
+        <h2 class="h2" style="margin-bottom: 3rem;">Loved by Families Everywhere</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+            <div style="background-color: var(--card-bg); padding: 2rem; border-radius: 12px; box-shadow: var(--card-shadow);">
+                <p style="font-style: italic; color: var(--text-secondary); margin-bottom: 2rem;">"The cutest and extremely sustainable. It literally passes the playground test while remaining beautiful!"</p>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
+                    <img src="assets/coral_dress.png" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                    <div style="text-align: left;">
+                        <h4 style="font-size: 0.9rem;">Sarah Jenkins</h4>
+                        <span style="font-size: 0.8rem; color: var(--text-secondary);">Verified Buyer</span>
+                    </div>
+                </div>
+            </div>
+            <div style="background-color: var(--card-bg); padding: 2rem; border-radius: 12px; box-shadow: var(--card-shadow);">
+                <p style="font-style: italic; color: var(--text-secondary); margin-bottom: 2rem;">"I loved the gorgeous aesthetics. We use the MS cosmetics crew products daily!"</p>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
+                    <img src="assets/mens_shirt.png" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                    <div style="text-align: left;">
+                        <h4 style="font-size: 0.9rem;">Clara Shane</h4>
+                        <span style="font-size: 0.8rem; color: var(--text-secondary);">Verified Buyer</span>
+                    </div>
+                </div>
+            </div>
+            <div style="background-color: var(--card-bg); padding: 2rem; border-radius: 12px; box-shadow: var(--card-shadow);">
+                <p style="font-style: italic; color: var(--text-secondary); margin-bottom: 2rem;">"Absolutely beautiful! Exceeds expectations for both kids and adult fashion routines."</p>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
+                    <img src="assets/cosmetics_jar.png" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                    <div style="text-align: left;">
+                        <h4 style="font-size: 0.9rem;">Mia T. Smith</h4>
+                        <span style="font-size: 0.8rem; color: var(--text-secondary);">Verified Buyer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <h2>Join the MS Cosmetics Crew</h2>
+        <p>Get 15% off your first order and stay updated via our newsletter.</p>
+        <div class="newsletter-form">
+            <input type="email" id="newsletter-email" placeholder="your@email.com">
+            <button onclick="handleNewsletterSubscribe()">Subscribe</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content container">
+            <div class="footer-col" style="flex:2;">
+                <h4 class="logo">ms Cosmetics</h4>
+                <p class="text-sm text-secondary" style="max-width: 250px; line-height: 1.6; margin-top: 1rem;">
+                    Creating beautiful daily staples for all stages in life while maintaining fun and playful patterns.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="men.html">Men's Collection</a></li>
+                    <li><a href="women.html">Women's Collection</a></li>
+                    <li><a href="kids.html">Kid's Corner</a></li>
+                    <li><a href="cosmetics.html">Beauty Line</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="sustainability.html">Sustainability</a></li>
+                    <li><a href="returns.html">Returns</a></li>
+                    <li><a href="delivery.html">Delivery</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Social Media</h4>
+                <div class="social-links">
+    <a href="https://facebook.com/" target="_blank" title="Facebook">
+        <svg fill="currentColor" viewBox="0 0 24 24" width="20" height="20"><path d="M12 2.04c-5.5 0-10 4.48-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.54-4.5-10.02-10-10.02z"/></svg>
+    </a>
+    <a href="https://instagram.com/" target="_blank" title="Instagram">
+        <svg fill="currentColor" viewBox="0 0 24 24" width="20" height="20"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.4 5.6 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.6 18.4 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 .12-.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+    </a>
+    <a href="https://youtube.com/" target="_blank" title="YouTube">
+        <svg fill="currentColor" viewBox="0 0 24 24" width="20" height="20"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM9.5 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+    </a>
+    <a href="https://tiktok.com/" target="_blank" title="TikTok">
+        <svg fill="currentColor" viewBox="0 0 24 24" width="20px" height="20px">
+            <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+        </svg>
+    </a>
+</div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/8801234567890" target="_blank" class="floating-whatsapp">
+        <svg fill="#fff" viewBox="0 0 24 24" width="35px" height="35px"><path d="M11.99 2C6.47 2 2 6.48 2 12c0 1.76.46 3.42 1.25 4.89L2 22l5.24-1.18c1.43.74 3.05 1.18 4.75 1.18 5.52 0 10-4.48 10-10S17.51 2 11.99 2zm0 18.17c-1.46 0-2.87-.38-4.13-1.07l-.3-.16-3.07.7.83-2.95-.19-.3C4.38 15.06 4 13.58 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8.01 8zM16.3 14.8c-.24-.12-1.4-.69-1.62-.77-.21-.08-.37-.12-.52.12-.15.24-.61.77-.75.93-.14.16-.28.18-.52.06-.24-.12-1-.37-1.91-1.18-.7-.63-1.18-1.41-1.32-1.65-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.52-1.26-.71-1.72-.19-.46-.38-.4-.52-.41-.14-.01-.3-.01-.46-.01-.16 0-.41.06-.63.3-.22.24-.85.83-.85 2.03 0 1.2.87 2.36.99 2.52.12.16 1.7 2.62 4.14 3.67.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.48-.07 1.4-.57 1.6-1.12.19-.55.19-1.02.13-1.12-.06-.11-.22-.17-.46-.29z"/></svg>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,304 @@
+document.addEventListener('DOMContentLoaded', () => {
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Theme toggle logic
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+
+    // Check local storage for theme
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    updateThemeIcon(currentTheme);
+
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            let newTheme = theme === 'light' ? 'dark' : 'light';
+
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+    }
+
+    function updateThemeIcon(theme) {
+        if (!themeIcon) return;
+        if (theme === 'dark') {
+            themeIcon.setAttribute('data-lucide', 'sun');
+        } else {
+            themeIcon.setAttribute('data-lucide', 'moon');
+        }
+        lucide.createIcons();
+    }
+
+    // Interactive buttons effect (Simple animation)
+    const buttons = document.querySelectorAll('button');
+    buttons.forEach(btn => {
+        btn.addEventListener('mousedown', function () {
+            this.style.transform = 'scale(0.95)';
+        });
+        btn.addEventListener('mouseup', function () {
+            this.style.transform = '';
+            // if it has hover effect it will handle translation naturally
+        });
+        btn.addEventListener('mouseleave', function () {
+            this.style.transform = '';
+        });
+    });
+});
+
+// Newsletter Subscription Handler
+async function handleNewsletterSubscribe() {
+    const input = document.getElementById('newsletter-email');
+    if (!input || !input.value.includes('@')) {
+        alert("Please enter a valid email address!");
+        return;
+    }
+    
+    // Insert into Supabase
+    const { email, error } = await supabaseClient
+        .from('newsletters')
+        .insert([{ email: input.value }]);
+
+    if (error) {
+        if (error.code === '23505') {
+            alert("This email is already subscribed!");
+        } else {
+            alert("Something went wrong. Please try again.");
+            console.error(error);
+        }
+        return;
+    }
+
+    // Create an overlay
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-overlay'; // Using generic naming
+    overlay.style.position = 'fixed';
+    overlay.style.top = '0';
+    overlay.style.left = '0';
+    overlay.style.width = '100vw';
+    overlay.style.height = '100vh';
+    overlay.style.backgroundColor = 'rgba(0,0,0,0.6)';
+    overlay.style.zIndex = '9999';
+    overlay.style.display = 'flex';
+    overlay.style.alignItems = 'center';
+    overlay.style.justifyContent = 'center';
+
+    // Create the modal box
+    const modal = document.createElement('div');
+    modal.style.backgroundColor = 'var(--bg-primary, #ffffff)';
+    modal.style.padding = '2rem';
+    modal.style.borderRadius = '8px';
+    modal.style.maxWidth = '400px';
+    modal.style.textAlign = 'center';
+    modal.style.boxShadow = '0 10px 30px rgba(0,0,0,0.3)';
+    modal.style.color = 'var(--text-primary, #333)';
+
+    modal.innerHTML = `
+        <div style="font-size: 3rem; color: #f5a623; margin-bottom: 1rem;">&#9993;</div>
+        <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Verification Sent</h3>
+        <p style="margin-bottom: 1.5rem; line-height: 1.6; color: var(--text-secondary, #666);">
+            A verification link has been sent to <strong>${input.value}</strong>.
+            <br><br>Please check your inbox and verify your email to confirm the 15% discount offer!
+        </p>
+        <button style="background-color: var(--text-primary, #111); color: var(--bg-primary, #fff); padding: 0.8rem 2rem; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;" onclick="this.parentElement.parentElement.remove()">Got It</button>
+    `;
+
+    overlay.appendChild(modal);
+    document.body.appendChild(overlay);
+    input.value = ''; // Reset input
+}
+
+// Start Flash Sale Timer
+async function initFlashSale() {
+    const saleContainer = document.getElementById('flash-sale-container');
+    if (!saleContainer) return;
+
+    // Fetch Admin Config from Supabase
+    const { data: config, error } = await supabaseClient
+        .from('flash_sale')
+        .select('*')
+        .single();
+
+    if (error || !config || !config.is_active) {
+        saleContainer.style.display = 'none';
+        return;
+    } else {
+        saleContainer.style.display = 'flex';
+    }
+
+    // Assign discount dynamically
+    const badge = document.getElementById('flash-badge');
+    if (badge) badge.innerText = config.discount_percentage + "% OFF";
+
+    // Set end date
+    const endDate = new Date(config.end_date).getTime();
+
+    const timerInterval = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = endDate - now;
+
+        if (distance <= 0) {
+            clearInterval(timerInterval);
+            const header = document.getElementById('flash-sale-header');
+            if (header) header.innerText = "OFFER EXPIRED";
+            const ct = document.getElementById('countdown-timer');
+            if (ct) ct.style.display = 'none';
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        if (document.getElementById('cd-days')) document.getElementById('cd-days').innerText = String(days).padStart(2, '0');
+        if (document.getElementById('cd-hours')) document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
+        if (document.getElementById('cd-mins')) document.getElementById('cd-mins').innerText = String(minutes).padStart(2, '0');
+        if (document.getElementById('cd-secs')) document.getElementById('cd-secs').innerText = String(seconds).padStart(2, '0');
+    }, 1000);
+}
+
+async function initSocialLinks() {
+    const { data: settings } = await supabaseClient.from('settings').select('*');
+    if (!settings) return;
+
+    settings.forEach(s => {
+        if (s.key === 'social-wa') {
+            const link = "https://wa.me/" + s.value.replace(/[^0-9]/g, '');
+            const floatWa = document.querySelector('.floating-whatsapp');
+            if (floatWa) floatWa.href = link;
+        } else {
+            const linkTag = document.querySelector(`a[id="${s.key}"]`) || document.querySelector(`a[href*="${s.key.split('-')[1]}"]`);
+            if (linkTag) linkTag.href = s.value;
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    initFlashSale();
+    initSocialLinks();
+});
+
+// ==========================================
+// DYNAMIC PRODUCT ROUTING
+// ==========================================
+// Save clicked product to session storage BEFORE navigating away
+document.addEventListener('click', function (e) {
+    const card = e.target.closest('.product-card');
+    if (card) {
+        const img = card.querySelector('.product-image');
+        const title = card.querySelector('.product-title');
+        const price = card.querySelector('.product-price');
+
+        if (img && title && price) {
+            sessionStorage.setItem('currentProductImage', img.getAttribute('src'));
+            sessionStorage.setItem('currentProductTitle', title.innerText);
+            sessionStorage.setItem('currentProductPrice', price.innerText);
+        }
+    }
+}, true); // Capture phase is important so this triggers before inline onclick
+
+// Load clicked product to product.html and cart.html
+document.addEventListener('DOMContentLoaded', () => {
+    const pImg = sessionStorage.getItem('currentProductImage');
+    const pTitle = sessionStorage.getItem('currentProductTitle');
+    const pPrice = sessionStorage.getItem('currentProductPrice');
+
+    if (window.location.pathname.toLowerCase().includes('product.html')) {
+        if (pImg) {
+            const mainImg = document.getElementById('mainImage');
+            if (mainImg) mainImg.src = pImg;
+        }
+        if (pTitle) {
+            const h1 = document.getElementById('mainProductTitle');
+            if (h1) h1.innerText = pTitle;
+            document.title = pTitle + ' - MS Cosmetics';
+
+            // optional: update breadcrumb title with product name
+            const breadcrumbs = document.querySelectorAll('.breadcrumb span');
+            if (breadcrumbs.length > 0) {
+                breadcrumbs[breadcrumbs.length - 1].innerText = pTitle;
+            }
+        }
+        if (pPrice) {
+            const priceEl = document.getElementById('mainProductPrice');
+            if (priceEl) priceEl.innerText = pPrice;
+        }
+    }
+
+    if (window.location.pathname.toLowerCase().includes('cart.html')) {
+        if (pImg) {
+            const cImg = document.getElementById('cart-item-img');
+            if (cImg) cImg.src = pImg;
+        }
+        if (pTitle) {
+            const cTitle = document.getElementById('cart-item-title');
+            if (cTitle) cTitle.innerText = pTitle;
+        }
+        if (pPrice) {
+            // Extract the numeric price and update the price-val span directly
+            const priceNum = parseInt(pPrice.replace(/[^0-9]/g, ''));
+            const priceValEl = document.getElementById('price-val');
+            if (priceValEl && priceNum) priceValEl.innerText = priceNum.toLocaleString('en-IN');
+
+            const cOldPrice = document.getElementById('cart-item-old-price');
+            // Show an old price (+10%)
+            if (cOldPrice && priceNum) {
+                cOldPrice.innerText = "৳" + Math.round(priceNum * 1.1).toLocaleString('en-IN');
+            }
+        }
+    }
+
+    // Call live rendering
+    renderLiveProducts();
+});
+
+// ==========================================
+// DYNAMIC HOMEPAGE / RECENT PRODUCTS RENDER
+// ==========================================
+async function renderLiveProducts() {
+    const grid = document.getElementById('category-grid');
+    if (!grid) return;
+
+    // Clear static placeholders immediately
+    grid.innerHTML = '';
+
+    const { data: products, error } = await supabaseClient
+        .from('products')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+    if (error || !products || products.length === 0) {
+        grid.innerHTML = '<p style=\"text-align:center; width:100%; grid-column:1/-1;\">Welcome to MS Cosmetics! More products coming soon.</p>';
+        return;
+    }
+
+    let filteredProducts = products;
+    const path = window.location.pathname.toLowerCase();
+    
+    if (path.includes('men.html')) filteredProducts = products.filter(p => p.category === 'Men');
+    else if (path.includes('women.html')) filteredProducts = products.filter(p => p.category === 'Women');
+    else if (path.includes('kids.html')) filteredProducts = products.filter(p => p.category === 'Kids');
+    else if (path.includes('cosmetics.html')) filteredProducts = products.filter(p => p.category === 'Cosmetics');
+    else filteredProducts = products.slice(0, 8);
+
+    if (filteredProducts.length === 0) {
+        grid.innerHTML = '<p style="text-align:center; width:100%; grid-column:1/-1;">No products available matching this category yet.</p>';
+        return;
+    }
+
+    filteredProducts.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.style.cursor = 'pointer';
+        card.innerHTML = `
+            <img src="${p.image_url}" alt="${p.title}" class="product-image" style="object-fit:cover;">
+            <h3 class="product-title">${p.title}</h3>
+            <p class="product-price">৳${p.price}</p>
+            <button class="btn-add-bag" onclick="event.stopPropagation(); window.location.href='product.html'">Add to Bag</button>
+        `;
+        grid.appendChild(card);
+    });
+}

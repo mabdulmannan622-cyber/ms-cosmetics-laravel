@@ -1,0 +1,11 @@
+# Ignore temporary or irrelevant files
+.DS_Store
+.vscode/
+.idea/
+node_modules/
+dist/
+build/
+*.tmp
+*.log
+.env
+secret.txt

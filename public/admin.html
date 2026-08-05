@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Admin Dashboard - MS Cosmetics</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Roboto:wght@400;700&family=Open+Sans:wght@400;700&family=Merriweather:wght@400;700&family=Poppins:wght@400;600&family=Playfair+Display:wght@400;700&family=Inter:wght@400;600&family=Montserrat:wght@400;600&family=Lora:ital,wght@0,400..700;1,400..700&family=Cinzel:wght@400..700&family=Oswald:wght@200..700&family=Dancing+Script:wght@400..700&family=Sacramento&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- Login Overlay -->
+    <div id="login-overlay">
+        <div class="login-box">
+            <h2>Admin Area</h2>
+            <p>Please log in to continue.</p>
+            <form id="login-form" onsubmit="event.preventDefault(); login();" style="width: 100%;">
+                <input type="text" id="admin-user" placeholder="Username (Default: Admin)" required>
+                <input type="text" id="admin-pass" class="admin-pass-hidden" placeholder="Password (Default: 1234)" required>
+                <button type="submit">Login</button>
+            </form>
+            <p id="login-error">Incorrect Username or Password!</p>
+        </div>
+    </div>
+
+    <!-- Admin Wrapper -->
+    <div id="admin-wrapper" style="display: none;">
+        
+        <!-- Sidebar Overlay for mobile -->
+        <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2>ms Cosmetics</h2>
+                <p>Admin Panel</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" onclick="showView('dashboard-view')" class="active" id="nav-dashboard-view"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a href="#" onclick="showView('products-view')" id="nav-products-view"><i data-lucide="package"></i> Products</a>
+                <a href="#" onclick="showView('orders-view')" id="nav-orders-view"><i data-lucide="shopping-cart"></i> Orders</a>
+                <a href="#" onclick="showView('flash-sale-view')" id="nav-flash-sale-view"><i data-lucide="zap"></i> Flash Sale Config</a>
+                <a href="#" onclick="showView('social-view')" id="nav-social-view"><i data-lucide="share-2"></i> Social Links</a>
+                <a href="#" onclick="showView('marketing-view')" id="nav-marketing-view"><i data-lucide="megaphone"></i> Marketing & Feed</a>
+                <a href="#" onclick="showView('page-editor-view')" id="nav-page-editor-view"><i data-lucide="file-edit"></i> Page Editor</a>
+                <a href="#" onclick="showView('account-view')" id="nav-account-view"><i data-lucide="user-cog"></i> Account Info</a>
+                <a href="#" onclick="showView('reviews-view')" id="nav-reviews-view"><i data-lucide="star"></i> Reviews</a>
+                <a href="#" onclick="showView('members-view')" id="nav-members-view"><i data-lucide="users"></i> New Members</a>
+                <a href="#" onclick="logout()" style="margin-top:auto;"><i data-lucide="log-out"></i> Logout</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div style="display:flex; align-items:center; gap: 1rem;">
+                    <button id="mobile-menu-toggle" onclick="toggleSidebar()" style="display:none; background:var(--sidebar-bg); color:white; border:none; padding:0.5rem; border-radius:4px; cursor:pointer;">
+                        <i data-lucide="arrow-right" id="sidebar-toggle-icon"></i>
+                    </button>
+                    <h3>Welcome, Admin</h3>
+                </div>
+                <div class="topbar-actions" style="display:flex; gap:1rem; align-items:center;">
+                    <button class="icon-btn" id="admin-theme-toggle" onclick="toggleAdminTheme()" style="background:transparent; color:var(--text-primary); border:none; border-radius:50%; padding:0.5rem; cursor:pointer;">
+                        <i data-lucide="moon" id="admin-theme-icon"></i>
+                    </button>
+                    <button class="btn-primary" onclick="showView('upload-view')"><i data-lucide="plus"></i> Add Product</button>
+                </div>
+            </header>
+
+            <div class="content-area">
+                
+                <!-- Dashboard View -->
+                <div id="dashboard-view" class="view active">
+                    <h2>Overview</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card" style="cursor:pointer;" onclick="showView('orders-view')">
+                            <div class="stat-icon" style="background:rgba(22,163,74,0.1); color:#16a34a;"><i data-lucide="shopping-bag"></i></div>
+                            <div>
+                                <h4>Total Sales</h4>
+                                <h3 id="stat-total-sales">৳ 0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card" style="cursor:pointer;" onclick="showView('orders-view')">
+                            <div class="stat-icon" style="background:rgba(234,179,8,0.1); color:#eab308;"><i data-lucide="package"></i></div>
+                            <div>
+                                <h4>Total Orders</h4>
+                                <h3 id="stat-total-orders">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card" style="cursor:pointer;" onclick="showView('products-view')">
+                            <div class="stat-icon" style="background:rgba(147,51,234,0.1); color:#9333ea;"><i data-lucide="package"></i></div>
+                            <div>
+                                <h4>Total Products</h4>
+                                <h3 id="stat-total-products">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card" style="cursor:pointer;" onclick="showView('members-view')">
+                            <div class="stat-icon" style="background:rgba(59,130,246,0.1); color:#3b82f6;"><i data-lucide="users"></i></div>
+                            <div>
+                                <h4>Premium Members</h4>
+                                <h3 id="stat-total-members">0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-orders">
+                        <h3>Recent Orders</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboard-recent-orders">
+                                <tr><td colspan="6" style="text-align:center; color:#888; padding:2rem;">No orders yet. Orders will appear here once customers place them.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Products View -->
+                <div id="products-view" class="view">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 2rem;">
+                        <h2>Product List</h2>
+                        <button class="btn-primary" onclick="showView('upload-view')">Upload Product</button>
+                    </div>
+                    <table class="data-table" id="product-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Product Name</th>
+                                <th>Price</th>
+                                <th>Category</th>
+                                <th>Direct Link</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="product-list-body">
+                            <!-- Dynamic Products will populate here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Orders View (Existing) -->
+                <div id="orders-view" class="view">
+                    <h2>Order Management</h2>
+                    <p style="color:var(--text-secondary); margin-bottom: 2rem;">Manage all your customer orders here.</p>
+                    <table class="data-table">
+                        <thead><tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody>
+                            <tr><td colspan="6" style="text-align:center; color:#888; padding:2rem;">No orders yet. Orders will appear here once customers place them.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Flash Sale Config View -->
+                <div id="flash-sale-view" class="view">
+                    <h2>Flash Sale Settings</h2>
+                    <p style="color:var(--text-secondary); margin-bottom: 2rem;">Configure the active Flash Sale offer and countdown timer.</p>
+                    <div style="max-width: 600px; background: white; padding: 2rem; border-radius: 8px; border: 1px solid var(--border);">
+                        
+                        <div class="form-group" style="display:flex; align-items:center; gap: 1rem;">
+                            <label style="margin-bottom:0;">Activate Flash Sale:</label>
+                            <input type="checkbox" id="manage-fs-active" style="width:20px; height:20px;">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>End Date & Time</label>
+                            <input type="datetime-local" id="manage-fs-datetime" class="form-control" style="width:100%;">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Discount Percentage (%)</label>
+                            <input type="number" id="manage-fs-discount" class="form-control" style="width:100%;" placeholder="e.g. 15">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Assigned Flash Sale Product</label>
+                            <select id="manage-fs-product" class="form-control" style="width:100%;">
+                                <option value="">-- Let customer shop everything --</option>
+                                <!-- Populated dynamically -->
+                            </select>
+                            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.5rem;">The "Grab the Offer" button will directly open this product.</p>
+                        </div>
+                        
+                        <button class="btn-primary" onclick="adminSaveFlashSale()">Save Flash Sale Setup</button>
+                    </div>
+                </div>
+
+                <!-- Social Links View -->
+                <div id="social-view" class="view">
+                    <h2>Social Media Links</h2>
+                    <p style="color:var(--text-secondary); margin-bottom: 2rem;">Configure where the social media and WhatsApp icons redirect to.</p>
+                    <div style="max-width: 700px; display:flex; flex-direction:column; gap:1.5rem;">
+                        
+                        <!-- Facebook -->
+                        <div style="display:flex; gap:1rem; align-items:flex-end;">
+                            <div class="form-group" style="flex:1; margin-bottom:0;">
+                                <label><i data-lucide="facebook"></i> Facebook URL</label>
+                                <input type="url" id="social-fb" class="form-control" style="width:100%;" placeholder="https://facebook.com/yourpage">
+                            </div>
+                            <button class="btn-primary" onclick="adminSaveSocial('social-fb', 'Facebook')">Save</button>
+                        </div>
+
+                        <!-- Instagram -->
+                        <div style="display:flex; gap:1rem; align-items:flex-end;">
+                            <div class="form-group" style="flex:1; margin-bottom:0;">
+                                <label><i data-lucide="instagram"></i> Instagram URL</label>
+                                <input type="url" id="social-ig" class="form-control" style="width:100%;" placeholder="https://instagram.com/yourpage">
+                            </div>
+                            <button class="btn-primary" onclick="adminSaveSocial('social-ig', 'Instagram')">Save</button>
+                        </div>
+
+                        <!-- YouTube -->
+                        <div style="display:flex; gap:1rem; align-items:flex-end;">
+                            <div class="form-group" style="flex:1; margin-bottom:0;">
+                                <label><i data-lucide="youtube"></i> YouTube URL</label>
+                                <input type="url" id="social-yt" class="form-control" style="width:100%;" placeholder="https://youtube.com/@yourchannel">
+                            </div>
+                            <button class="btn-primary" onclick="adminSaveSocial('social-yt', 'YouTube')">Save</button>
+                        </div>
+
+                        <!-- TikTok -->
+                        <div style="display:flex; gap:1rem; align-items:flex-end;">
+                            <div class="form-group" style="flex:1; margin-bottom:0;">
+                                <label>TikTok URL</label>
+                                <input type="url" id="social-tt" class="form-control" style="width:100%;" placeholder="https://tiktok.com/@yourpage">
+                            </div>
+                            <button class="btn-primary" onclick="adminSaveSocial('social-tt', 'TikTok')">Save</button>
+                        </div>
+
+                        <!-- WhatsApp -->
+                        <div style="display:flex; gap:1rem; align-items:flex-end;">
+                            <div class="form-group" style="flex:1; margin-bottom:0;">
+                                <label>WhatsApp Number</label>
+                                <input type="tel" id="social-wa" class="form-control" style="width:100%;" placeholder="e.g. 8801234567890">
+                            </div>
+                            <button class="btn-primary" style="background:#25D366;" onclick="adminSaveSocial('social-wa', 'WhatsApp')">Save WhatsApp</button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Page Editor View -->
+                <div id="page-editor-view" class="view">
+                    <h2>Page Editor</h2>
+                    <p style="color:var(--text-secondary); margin-bottom: 2rem;">Edit your website pages content. Select a page to edit its content.</p>
+                    
+                    <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                        <button class="btn-secondary page-editor-tab active" onclick="loadPageEditor('about')" data-page="about">About Us</button>
+                        <button class="btn-secondary page-editor-tab" onclick="loadPageEditor('sustainability')" data-page="sustainability">Sustainability</button>
+                        <button class="btn-secondary page-editor-tab" onclick="loadPageEditor('returns')" data-page="returns">Returns Policy</button>
+                        <button class="btn-secondary page-editor-tab" onclick="loadPageEditor('delivery')" data-page="delivery">Delivery Info</button>
+                    </div>
+
+                    <div style="max-width: 800px; background: white; padding: 2rem; border-radius: 8px; border: 1px solid var(--border);">
+                        <div class="form-group">
+                            <label>Page Title</label>
+                            <input type="text" id="page-editor-title" class="form-control" style="width:100%;" placeholder="Page Title">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 2rem;">
+                            <label>Page Content</label>
+                            <div class="rt-toolbar" style="margin-top: 0.5rem; background: var(--bg-tertiary); padding: 0.5rem; border-radius: 8px 8px 0 0; border: 1px solid var(--border); flex-wrap: wrap; gap: 0.5rem;">
+                                <select onchange="execCmd('formatBlock', this.value, 'page-editor-content')" class="rt-select" title="Text Style">
+                                    <option value="<p>">Normal Text</option>
+                                    <option value="<h1>">Heading 1</option>
+                                    <option value="<h2>">Heading 2</option>
+                                    <option value="<h3>">Heading 3</option>
+                                    <option value="<h4>">Heading 4</option>
+                                </select>
+                                <select onchange="execCmd('fontName', this.value, 'page-editor-content')" class="rt-select" title="Font Family">
+                                    <option value="Outfit">Outfit</option>
+                                    <option value="Inter">Inter</option>
+                                    <option value="Roboto">Roboto</option>
+                                    <option value="Poppins">Poppins</option>
+                                    <option value="Montserrat">Montserrat</option>
+                                    <option value="Open Sans">Open Sans</option>
+                                    <option value="Playfair Display">Playfair Display</option>
+                                    <option value="Merriweather">Merriweather</option>
+                                    <option value="Lora">Lora</option>
+                                    <option value="Cinzel">Cinzel</option>
+                                    <option value="Oswald">Oswald</option>
+                                    <option value="Dancing Script">Dancing Script</option>
+                                    <option value="Sacramento">Sacramento</option>
+                                    <option value="Arial">Arial</option>
+                                    <option value="Georgia">Georgia</option>
+                                </select>
+                                <select onchange="execCmd('fontSizePx', this.value, 'page-editor-content')" class="rt-select" title="Font Size">
+                                    <option value="14px">14px</option>
+                                    <option value="12px">12px</option>
+                                    <option value="16px">16px</option>
+                                    <option value="18px">18px</option>
+                                    <option value="20px">20px</option>
+                                    <option value="24px">24px</option>
+                                    <option value="28px">28px</option>
+                                    <option value="32px">32px</option>
+                                    <option value="36px">36px</option>
+                                    <option value="48px">48px</option>
+                                </select>
+                                <button onclick="execCmd('bold', null, 'page-editor-content')" title="Bold"><b>B</b></button>
+                                <button onclick="execCmd('italic', null, 'page-editor-content')" title="Italic"><i>I</i></button>
+                                <button onclick="execCmd('underline', null, 'page-editor-content')" title="Underline"><u>U</u></button>
+                                <button onclick="execCmd('strikeThrough', null, 'page-editor-content')" title="Strikethrough"><s>S</s></button>
+                                <button onclick="execCmd('justifyLeft', null, 'page-editor-content')" title="Align Left"><i data-lucide="align-left"></i></button>
+                                <button onclick="execCmd('justifyCenter', null, 'page-editor-content')" title="Align Center"><i data-lucide="align-center"></i></button>
+                                <button onclick="execCmd('insertUnorderedList', null, 'page-editor-content')" title="Bullet List"><i data-lucide="list"></i></button>
+                                <button onclick="execCmd('insertHorizontalRule', null, 'page-editor-content')" title="Horizontal Line"><i data-lucide="minus"></i></button>
+                                <button onclick="execCmd('removeFormat', null, 'page-editor-content')" title="Clear Formatting"><i data-lucide="eraser"></i></button>
+                                <button onclick="execCmd('undo', null, 'page-editor-content')" title="Undo"><i data-lucide="undo"></i></button>
+                                <button onclick="execCmd('redo', null, 'page-editor-content')" title="Redo"><i data-lucide="redo"></i></button>
+                                <div style="display:flex; align-items:center; gap:0.25rem; margin-left:0.25rem;" title="Text Color">
+                                    <span style="font-size:0.75rem; color:var(--text-muted); font-weight:bold;">A</span>
+                                    <input type="color" onchange="execCmd('foreColor', this.value, 'page-editor-content')" style="width:24px; height:24px; padding:0; border:1px solid var(--border); border-radius:4px; cursor:pointer; background:transparent;">
+                                </div>
+                                <div style="display:flex; align-items:center; gap:0.25rem;" title="Text Highlight Color">
+                                    <span style="font-size:0.75rem; color:var(--text-muted); background:#ff0; padding:0 2px; font-weight:bold;">A</span>
+                                    <input type="color" onchange="execCmd('hiliteColor', this.value, 'page-editor-content')" style="width:24px; height:24px; padding:0; border:1px solid var(--border); border-radius:4px; cursor:pointer; background:transparent;">
+                                </div>
+                            </div>
+                            <div class="rt-editor" id="page-editor-content" contenteditable="true" style="min-height:300px; border: 1px solid var(--border); border-top: none; padding: 1rem; border-radius: 0 0 8px 8px; font-family: inherit; font-size: 1rem;">
+                                <p>Enter page content here...</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1rem; align-items: center;">
+                            <button class="btn-primary" onclick="savePageContent()">Save Page</button>
+                            <span id="page-editor-status" style="color: #2c8a41; font-size: 0.9rem;"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Info Settings View -->
+                <div id="account-view" class="view">
+                    <h2>Account Settings</h2>
+                    <p style="color:var(--text-secondary); margin-bottom: 2rem;">Change your admin login credentials and notification settings.</p>
+                    <div style="max-width: 500px; background: white; padding: 2rem; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 2rem;">
+                        <h3 style="margin-bottom: 1.5rem; font-size: 1rem; color: var(--text-muted);">Login Credentials</h3>
+                        <div class="form-group">
+                            <label>New Username</label>
+                            <input type="text" id="manage-username" class="form-control" style="width:100%;" placeholder="e.g. Admin">
+                        </div>
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password" id="manage-password" class="form-control" style="width:100%;" placeholder="e.g. 1234" autocomplete="new-password">
+                        </div>
+                        <button class="btn-primary" onclick="adminSaveAccount()">Update Login Info</button>
+                    </div>
+                    <div style="max-width: 500px; background: white; padding: 2rem; border-radius: 8px; border: 1px solid var(--border);">
+                        <h3 style="margin-bottom: 1.5rem; font-size: 1rem; color: var(--text-muted);">Order Notification Email</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">When a customer places an order, a notification will be sent to this email address.</p>
+                        <div class="form-group">
+                            <label>Admin Email Address</label>
+                            <input type="email" id="admin-email-input" class="form-control" style="width:100%;" placeholder="e.g. mscosmetics@gmail.com">
+                        </div>
+                        <button class="btn-primary" onclick="saveAdminEmail()">Save Notification Email</button>
+                    </div>
+                </div>
+
+                <!-- Upload Product View -->
+                <div id="upload-view" class="view">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 2rem;">
+                        <h2>Add New Product</h2>
+                        <button class="btn-secondary" onclick="showView('products-view')">Back to Products</button>
+                    </div>
+                    
+                    <div class="edit-layout">
+                        <!-- Left Col: Main WP Editor -->
+                        <div class="edit-main">
+                            <input type="text" id="prod-title" class="wp-title-input" placeholder="Add title">
+                            
+                            <!-- Rich Text Editor Toolbar -->
+                            <div class="rt-toolbar" style="flex-wrap: wrap; gap: 0.5rem;">
+                                <select onchange="execCmd('formatBlock', this.value, 'prod-desc')" class="rt-select" title="Text Style">
+                                    <option value="<p>">Normal Text</option>
+                                    <option value="<h1>">Heading 1</option>
+                                    <option value="<h2>">Heading 2</option>
+                                    <option value="<h3>">Heading 3</option>
+                                    <option value="<h4>">Heading 4</option>
+                                </select>
+                                <select onchange="execCmd('fontName', this.value, 'prod-desc')" class="rt-select" title="Font Family">
+                                    <option value="Outfit">Outfit</option>
+                                    <option value="Inter">Inter</option>
+                                    <option value="Roboto">Roboto</option>
+                                    <option value="Poppins">Poppins</option>
+                                    <option value="Montserrat">Montserrat</option>
+                                    <option value="Open Sans">Open Sans</option>
+                                    <option value="Playfair Display">Playfair Display</option>
+                                    <option value="Merriweather">Merriweather</option>
+                                    <option value="Lora">Lora</option>
+                                    <option value="Cinzel">Cinzel</option>
+                                    <option value="Oswald">Oswald</option>
+                                    <option value="Dancing Script">Dancing Script</option>
+                                    <option value="Sacramento">Sacramento</option>
+                                    <option value="Arial">Arial</option>
+                                    <option value="Georgia">Georgia</option>
+                                </select>
+                                <select onchange="execCmd('fontSizePx', this.value, 'prod-desc')" class="rt-select" title="Font Size">
+                                    <option value="14px">14px</option>
+                                    <option value="12px">12px</option>
+                                    <option value="16px">16px</option>
+                                    <option value="18px">18px</option>
+                                    <option value="20px">20px</option>
+                                    <option value="24px">24px</option>
+                                    <option value="28px">28px</option>
+                                    <option value="32px">32px</option>
+                                    <option value="36px">36px</option>
+                                    <option value="48px">48px</option>
+                                </select>
+                                <button onclick="execCmd('bold', null, 'prod-desc')" title="Bold"><b>B</b></button>
+                                <button onclick="execCmd('italic', null, 'prod-desc')" title="Italic"><i>I</i></button>
+                                <button onclick="execCmd('underline', null, 'prod-desc')" title="Underline"><u>U</u></button>
+                                <button onclick="execCmd('strikeThrough', null, 'prod-desc')" title="Strikethrough"><s>S</s></button>
+                                <button onclick="execCmd('justifyLeft', null, 'prod-desc')" title="Align Left"><i data-lucide="align-left"></i></button>
+                                <button onclick="execCmd('justifyCenter', null, 'prod-desc')" title="Align Center"><i data-lucide="align-center"></i></button>
+                                <button onclick="execCmd('insertUnorderedList', null, 'prod-desc')" title="Bullet List"><i data-lucide="list"></i></button>
+                                <button onclick="execCmd('insertHorizontalRule', null, 'prod-desc')" title="Horizontal Line"><i data-lucide="minus"></i></button>
+                                <button onclick="execCmd('removeFormat', null, 'prod-desc')" title="Clear Formatting"><i data-lucide="eraser"></i></button>
+                                <button onclick="execCmd('undo', null, 'prod-desc')" title="Undo"><i data-lucide="undo"></i></button>
+                                <button onclick="execCmd('redo', null, 'prod-desc')" title="Redo"><i data-lucide="redo"></i></button>
+                                <div style="display:flex; align-items:center; gap:0.25rem; margin-left:0.25rem;" title="Text Color">
+                                    <span style="font-size:0.75rem; color:var(--text-muted); font-weight:bold;">A</span>
+                                    <input type="color" onchange="execCmd('foreColor', this.value, 'prod-desc')" style="width:24px; height:24px; padding:0; border:1px solid var(--border); border-radius:4px; cursor:pointer; background:transparent;">
+                                </div>
+                                <div style="display:flex; align-items:center; gap:0.25rem;" title="Text Highlight Color">
+                                    <span style="font-size:0.75rem; color:var(--text-muted); background:#ff0; padding:0 2px; font-weight:bold;">A</span>
+                                    <input type="color" onchange="execCmd('hiliteColor', this.value, 'prod-desc')" style="width:24px; height:24px; padding:0; border:1px solid var(--border); border-radius:4px; cursor:pointer; background:transparent;">
+                                </div>
+                            </div>
+                            <!-- Rich Text Area -->
+                            <div class="rt-editor" id="prod-desc" contenteditable="true">
+                                <p>Write your product description here...</p>
+                            </div>
+                            
+                            <div class="form-group" style="margin-top: 2rem;">
+                                <label>Multiple Images Upload</label>
+                                <div class="image-upload-box">
+                                    <i data-lucide="upload-cloud" style="width:40px; height:40px; margin-bottom:1rem; color:#888;"></i>
+                                    <p>Drag & drop images here, or click to select</p>
+                                    <input type="file" id="prod-images" multiple accept="image/*" style="opacity:0; position:absolute; top:0; left:0; width:100%; height:100%; cursor:pointer;">
+                                </div>
+                                <div id="image-preview-container" style="display:flex; gap:1rem; margin-top:1rem; flex-wrap:wrap;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Right Col: Attributes -->
+                        <div class="edit-sidebar">
+                            <div class="sidebar-box">
+                                <h3>Publish</h3>
+                                <button class="btn-primary" style="width:100%; margin-top:1rem;" onclick="saveProduct()">Publish Product</button>
+                            </div>
+                                                         <div class="sidebar-box">
+                                <h3>Product Details</h3>
+                                <div class="form-group">
+                                    <label>Price (৳)</label>
+                                    <input type="number" id="prod-price" class="form-control" placeholder="1500" style="width:100%">
+                                </div>
+                                <div class="form-group">
+                                    <label>Original Price (৳) - Strikethrough (Optional)</label>
+                                    <input type="number" id="prod-old-price" class="form-control" placeholder="e.g. 1800" style="width:100%">
+                                </div>
+                                <div class="form-group">
+                                    <label>Category</label>
+                                    <select id="prod-category" class="form-control" style="width:100%">
+                                        <option value="Men">Men</option>
+                                        <option value="Women">Women</option>
+                                        <option value="Kids">Kids</option>
+                                        <option value="Cosmetics">Cosmetics</option>
+                                        <option value="Electronics">Electronics</option>
+                                    </select>
+                                </div>
+
+                                <!-- Limited Edition Toggle -->
+                                <div class="form-group" style="margin-top:0.8rem;">
+                                    <label style="display:flex; align-items:center; justify-content:space-between; cursor:pointer;">
+                                        <span style="font-weight:600;">⭐ Limited Edition</span>
+                                        <span style="font-size:0.78rem; color:var(--text-muted);">(Badge on product page)</span>
+                                    </label>
+                                    <div style="margin-top:0.6rem; display:flex; align-items:center; gap:0.75rem;">
+                                        <label class="toggle-switch" style="position:relative; display:inline-block; width:48px; height:26px; cursor:pointer;">
+                                            <input type="checkbox" id="prod-limited-edition" style="opacity:0; width:0; height:0; position:absolute;">
+                                            <span id="toggle-track" style="position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background:#ccc; border-radius:26px; transition:0.3s;">
+                                                <span id="toggle-thumb" style="position:absolute; content:''; height:20px; width:20px; left:3px; bottom:3px; background:white; border-radius:50%; transition:0.3s;"></span>
+                                            </span>
+                                        </label>
+                                        <span id="limited-edition-label" style="font-size:0.9rem; color:var(--text-muted);">Off</span>
+                                    </div>
+                                </div>
+
+                                <!-- Delivery Charge -->
+                                <div class="form-group" style="margin-top:0.8rem; border-top:1px solid var(--border); padding-top:0.8rem;">
+                                    <label style="font-weight:600; margin-bottom:0.5rem; display:block;">🚚 Delivery Charge (৳)</label>
+                                    <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.75rem;">ব্রাহ্মণবাড়িয়া জেলার ভেতরে ও বাইরের ডেলিভারি চার্জ আলাদাভাবে বসান।</p>
+                                    <div style="display:flex; flex-direction:column; gap:0.6rem;">
+                                        <div>
+                                            <label style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.3rem; display:block;">📍 ব্রাহ্মণবাড়িয়ার ভেতরে (৳)</label>
+                                            <input type="number" id="prod-delivery-inside" class="form-control" placeholder="e.g. 60" min="0" style="width:100%;">
+                                        </div>
+                                        <div>
+                                            <label style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.3rem; display:block;">🗺️ ব্রাহ্মণবাড়িয়ার বাইরে (৳)</label>
+                                            <input type="number" id="prod-delivery-outside" class="form-control" placeholder="e.g. 120" min="0" style="width:100%;">
+                                        </div>
+                                    </div>
+                                    <p style="font-size:0.75rem; color:var(--text-muted); margin-top:0.4rem;">যদি খালি থাকে, কার্টে ডিফল্ট ৳80 দেখাবে।</p>
+                                </div>
+
+                            </div>
+
+                            <div class="sidebar-box">
+                                <h3>Attributes</h3>
+                                <div class="form-group">
+                                    <label>Available Sizes</label>
+                                    <div class="size-options" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                                        <label style="border:1px solid var(--border); padding:0.3rem 0.6rem; border-radius:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" value="XS" class="size-cb"> XS</label>
+                                        <label style="border:1px solid var(--border); padding:0.3rem 0.6rem; border-radius:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" value="S" class="size-cb"> S</label>
+                                        <label style="border:1px solid var(--border); padding:0.3rem 0.6rem; border-radius:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" value="M" class="size-cb"> M</label>
+                                        <label style="border:1px solid var(--border); padding:0.3rem 0.6rem; border-radius:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" value="L" class="size-cb"> L</label>
+                                        <label style="border:1px solid var(--border); padding:0.3rem 0.6rem; border-radius:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" value="XL" class="size-cb"> XL</label>
+                                        <label style="border:1px solid var(--border); padding:0.3rem 0.6rem; border-radius:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" value="XXL" class="size-cb"> XXL</label>
+                                        <label style="border:1px solid var(--border); padding:0.3rem 0.6rem; border-radius:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" value="3XL" class="size-cb"> 3XL</label>
+                                        <label style="border:1px solid var(--border); padding:0.3rem 0.6rem; border-radius:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" value="Free Size" class="size-cb"> Free Size</label>
+                                    </div>
+                                    <!-- Dynamic size input -->
+                                    <div style="display:flex; gap:0.5rem; margin-top:0.75rem;">
+                                        <input type="text" id="custom-size-input" class="form-control" placeholder="e.g. 4XL" style="flex:1; padding:0.4rem; font-size:0.9rem;">
+                                        <button type="button" class="btn-primary" onclick="addCustomSize()" style="padding:0.4rem 1rem; font-size:0.9rem;">Add Size</button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Colors</label>
+                                    <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1rem;">Select predefined colors or create a custom named color.</p>
+                                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1rem; align-items:center;" id="easy-colors">
+                                        <!-- Predefined colors -->
+                                        <div class="easy-color-btn" style="background:#ef4444;" title="Red" onclick="addColor('#ef4444|Red')"></div>
+                                        <div class="easy-color-btn" style="background:#3b82f6;" title="Blue" onclick="addColor('#3b82f6|Blue')"></div>
+                                        <div class="easy-color-btn" style="background:#22c55e;" title="Green" onclick="addColor('#22c55e|Green')"></div>
+                                        <div class="easy-color-btn" style="background:#eab308;" title="Yellow" onclick="addColor('#eab308|Yellow')"></div>
+                                        <div class="easy-color-btn" style="background:#000000;" title="Black" onclick="addColor('#000000|Black')"></div>
+                                        <div class="easy-color-btn" style="background:#ffffff; border:1px solid #ccc;" title="White" onclick="addColor('#ffffff|White')"></div>
+                                        <div class="easy-color-btn" style="background:#db2777;" title="Pink" onclick="addColor('#db2777|Pink')"></div>
+                                        <div class="easy-color-btn" style="background:#a855f7;" title="Purple" onclick="addColor('#a855f7|Purple')"></div>
+                                        <div class="easy-color-btn" style="background:#f97316;" title="Orange" onclick="addColor('#f97316|Orange')"></div>
+                                        <div class="easy-color-btn" style="background:#78350f;" title="Brown" onclick="addColor('#78350f|Brown')"></div>
+                                        <div class="easy-color-btn" style="background:#64748b;" title="Gray" onclick="addColor('#64748b|Gray')"></div>
+                                    </div>
+                                    
+                                    <!-- Custom Color Creation UI -->
+                                    <div style="background:#f8fafc; border:1px solid var(--border); padding:0.75rem; border-radius:6px; margin-bottom:1rem; display:flex; flex-direction:column; gap:0.5rem;">
+                                        <div style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">Create Custom Color:</div>
+                                        <div style="display:flex; gap:0.5rem; align-items:center;">
+                                            <input type="color" id="creator-color-picker" value="#3b82f6" style="width:36px; height:36px; padding:0; border:1px solid var(--border); border-radius:4px; cursor:pointer; background:transparent;">
+                                            <input type="text" id="creator-color-name" placeholder="e.g. Wine Purple" class="form-control" style="flex:1; padding:0.4rem; font-size:0.9rem; height:36px;">
+                                            <button type="button" class="btn-primary" onclick="createCustomColor()" style="padding:0.4rem 1rem; font-size:0.9rem; height:36px;">Add Color</button>
+                                        </div>
+                                    </div>
+
+                                    <div id="color-list" style="display:flex; flex-direction:column; gap:0.5rem; background:#f8fafc; padding:0.75rem; border-radius:6px; min-height:40px; border:1px solid var(--border);"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+                <!-- Reviews View -->
+                <div id="reviews-view" class="view">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                        <div>
+                            <h2>Customer Reviews</h2>
+                            <p style="color:var(--text-muted); margin-top:0.25rem;">Add and manage customer reviews shown on the homepage.</p>
+                        </div>
+                        <button class="btn-primary" onclick="openAddReviewModal()"><i data-lucide="plus"></i> Add Review</button>
+                    </div>
+                    <div id="reviews-list" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:1.5rem;">
+                        <p style="color:var(--text-muted);">Loading reviews...</p>
+                    </div>
+                </div>
+
+                <!-- New Members View -->
+                <div id="members-view" class="view">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+                        <div>
+                            <h2>New Members</h2>
+                            <p style="color:var(--text-muted); margin-top:0.25rem;">Customers who subscribed to the newsletter.</p>
+                        </div>
+                        <button class="btn-primary" onclick="openPromoEmailModal()"><i data-lucide="send"></i> Send Promo Email</button>
+                    </div>
+                    <div id="members-stats" style="background:var(--bg-white); border:1px solid var(--border); border-radius:10px; padding:1rem 1.5rem; margin-bottom:1.5rem; display:inline-flex; align-items:center; gap:1rem;">
+                        <span style="font-size:2rem;">👥</span>
+                        <div><div style="font-size:0.85rem; color:var(--text-muted);">Total Subscribers</div><div id="members-count" style="font-size:1.6rem; font-weight:700; color:var(--primary);">-</div></div>
+                    </div>
+                    <div style="background:var(--bg-white); border:1px solid var(--border); border-radius:12px; overflow:hidden;">
+                        <table class="data-table" style="width:100%;">
+                            <thead><tr><th>#</th><th>Email</th><th>Joined On</th><th>Action</th></tr></thead>
+                            <tbody id="members-list"><tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Loading...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+
+        </main>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="order-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; justify-content: center; align-items: center;">
+        <div style="background: var(--bg-white); padding: 2rem; border-radius: 12px; width: 90%; max-width: 500px; max-height: 90vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1rem;">
+                <h3 style="margin: 0; color: var(--text-main);">Order Details</h3>
+                <button onclick="closeOrderModal()" style="background: transparent; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-main);">&times;</button>
+            </div>
+            <div id="order-modal-content" style="line-height: 1.6; color: var(--text-main);">
+                <!-- Dynamic Content Here -->
+            </div>
+            <div style="margin-top: 1.5rem; text-align: right;">
+                <button class="btn-primary" onclick="closeOrderModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Review Modal -->
+    <div id="review-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
+        <div style="background:var(--bg-white); padding:2rem; border-radius:12px; width:90%; max-width:520px; max-height:90vh; overflow-y:auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:1rem; margin-bottom:1.5rem;">
+                <h3 style="margin:0; color:var(--text-main);">Add Customer Review</h3>
+                <button onclick="closeReviewModal()" style="background:transparent; border:none; font-size:1.5rem; cursor:pointer; color:var(--text-main);">&times;</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:1rem;">
+                <div>
+                    <label style="font-weight:600; color:var(--text-muted); display:block; margin-bottom:0.4rem;">Customer Name *</label>
+                    <input type="text" id="rv-name" placeholder="e.g. Sarah Jenkins" style="width:100%; padding:0.7rem; border:1px solid var(--border); border-radius:6px; font-size:1rem; background:var(--bg-main); color:var(--text-main); box-sizing:border-box;">
+                </div>
+                <div>
+                    <label style="font-weight:600; color:var(--text-muted); display:block; margin-bottom:0.4rem;">Rating</label>
+                    <select id="rv-rating" style="width:100%; padding:0.7rem; border:1px solid var(--border); border-radius:6px; font-size:1rem; background:var(--bg-main); color:var(--text-main);">
+                        <option value="5">★★★★★ (5 Stars)</option>
+                        <option value="4">★★★★☆ (4 Stars)</option>
+                        <option value="3">★★★☆☆ (3 Stars)</option>
+                        <option value="2">★★☆☆☆ (2 Stars)</option>
+                        <option value="1">★☆☆☆☆ (1 Star)</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-weight:600; color:var(--text-muted); display:block; margin-bottom:0.4rem;">Review Text</label>
+                    <textarea id="rv-text" rows="3" placeholder="Customer's review message..." style="width:100%; padding:0.7rem; border:1px solid var(--border); border-radius:6px; font-size:1rem; background:var(--bg-main); color:var(--text-main); resize:vertical; box-sizing:border-box;"></textarea>
+                </div>
+                <div>
+                    <label style="font-weight:600; color:var(--text-muted); display:block; margin-bottom:0.4rem;">Screenshot Image (Optional)</label>
+                    <input type="file" id="rv-screenshot" accept="image/*" style="width:100%; padding:0.5rem; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main);">
+                    <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.3rem;">Upload a screenshot of the customer's review (WhatsApp, Facebook, etc.)</p>
+                    <div id="rv-preview" style="margin-top:0.5rem;"></div>
+                </div>
+            </div>
+            <div style="display:flex; gap:1rem; margin-top:1.5rem; justify-content:flex-end;">
+                <button class="btn-secondary" onclick="closeReviewModal()">Cancel</button>
+                <button class="btn-primary" onclick="saveReview()"><i data-lucide="save"></i> Save Review</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Promo Email Modal -->
+    <div id="promo-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
+        <div style="background:var(--bg-white); padding:2rem; border-radius:12px; width:90%; max-width:600px; max-height:90vh; overflow-y:auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:1rem; margin-bottom:1.5rem;">
+                <h3 style="margin:0; color:var(--text-main);">Send Promo Offer</h3>
+                <button onclick="closePromoModal()" style="background:transparent; border:none; font-size:1.5rem; cursor:pointer; color:var(--text-main);">&times;</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:1.2rem;">
+                <p style="color:var(--text-muted); font-size:0.9rem;">This email will be sent to all your premium members.</p>
+                <div>
+                    <label style="font-weight:600; color:var(--text-muted); display:block; margin-bottom:0.4rem;">Subject *</label>
+                    <input type="text" id="promo-subject" placeholder="e.g. Special 20% Discount Just for You!" style="width:100%; padding:0.8rem; border:1px solid var(--border); border-radius:8px; font-size:1rem; background:var(--bg-main); color:var(--text-main); box-sizing:border-box;">
+                </div>
+                <div>
+                    <label style="font-weight:600; color:var(--text-muted); display:block; margin-bottom:0.4rem;">Offer Message (HTML Allowed)</label>
+                    <textarea id="promo-message" rows="8" placeholder="Write your promo message here..." style="width:100%; padding:0.8rem; border:1px solid var(--border); border-radius:8px; font-size:1rem; background:var(--bg-main); color:var(--text-main); resize:vertical; box-sizing:border-box; font-family:inherit;"></textarea>
+                </div>
+            </div>
+            <div style="display:flex; gap:1rem; margin-top:2rem; justify-content:flex-end;">
+                <button class="btn-secondary" onclick="closePromoModal()">Cancel</button>
+                <button class="btn-primary" onclick="sendPromoEmail()"><i data-lucide="send"></i> Send to All Members</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Alert/Confirm Modal -->
+    <div id="custom-dialog-modal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); z-index: 100000; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+        <div class="custom-dialog-box" style="background: var(--bg-white); padding: 2rem; border-radius: 12px; max-width: 400px; width: 90%; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); border: 1px solid var(--border); text-align: center;">
+            <div id="custom-dialog-icon" style="font-size: 3rem; margin-bottom: 1rem;">⚠️</div>
+            <h3 id="custom-dialog-title" style="margin-bottom: 0.5rem; font-size: 1.4rem; color: var(--text-main);">Confirm Action</h3>
+            <p id="custom-dialog-message" style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem; line-height: 1.5;"></p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button id="custom-dialog-cancel" class="btn-secondary" style="padding: 0.6rem 1.5rem; min-width: 100px;">Cancel</button>
+                <button id="custom-dialog-ok" class="btn-primary" style="padding: 0.6rem 1.5rem; min-width: 100px;">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
