@@ -1,0 +1,11 @@
+{
+    "type": "web_service",
+    "name": "ms-cosmetics-laravel",
+    "ownerId": "tea-d9pkb7gae00c73f7l1i0",
+    "repo": "https://github.com/mabdulmannan622-cyber/ms-cosmetics-laravel",
+    "autoDeploy": "yes",
+    "serviceDetails": {
+        "env": "docker",
+        "plan": "free"
+    }
+}

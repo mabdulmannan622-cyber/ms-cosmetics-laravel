@@ -41,6 +41,7 @@
                 <a href="#" onclick="showView('products-view')" id="nav-products-view"><i data-lucide="package"></i> Products</a>
                 <a href="#" onclick="showView('orders-view')" id="nav-orders-view"><i data-lucide="shopping-cart"></i> Orders</a>
                 <a href="#" onclick="showView('flash-sale-view')" id="nav-flash-sale-view"><i data-lucide="zap"></i> Flash Sale Config</a>
+                <a href="#" onclick="showView('pixel-view')" id="nav-pixel-view"><i data-lucide="target"></i> Meta Pixel Settings</a>
                 <a href="#" onclick="showView('social-view')" id="nav-social-view"><i data-lucide="share-2"></i> Social Links</a>
                 <a href="#" onclick="showView('marketing-view')" id="nav-marketing-view"><i data-lucide="megaphone"></i> Marketing & Feed</a>
                 <a href="#" onclick="showView('page-editor-view')" id="nav-page-editor-view"><i data-lucide="file-edit"></i> Page Editor</a>
@@ -190,6 +191,20 @@
                         </div>
                         
                         <button class="btn-primary" onclick="adminSaveFlashSale()">Save Flash Sale Setup</button>
+                    </div>
+                </div>
+
+                <!-- Meta Pixel View -->
+                <div id="pixel-view" class="view">
+                    <h2>Meta (Facebook) Pixel Settings</h2>
+                    <p style="color:var(--text-secondary); margin-bottom: 2rem;">Set or update your Facebook Meta Pixel ID to track ads, page views, and sales automatically.</p>
+                    <div style="max-width: 600px; background: white; padding: 2rem; border-radius: 8px; border: 1px solid var(--border);">
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label style="font-weight:600; display:block; margin-bottom:0.5rem;">Meta Pixel ID</label>
+                            <input type="text" id="manage-pixel-id" class="form-control" style="width:100%; padding:0.75rem; border:1px solid var(--border); border-radius:6px;" placeholder="e.g. 123456789012345">
+                            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.5rem;">Enter the 15-16 digit Pixel ID from Facebook Ads Manager (Events Manager).</p>
+                        </div>
+                        <button class="btn-primary" onclick="adminSavePixelId()"><i data-lucide="save"></i> Save Pixel ID</button>
                     </div>
                 </div>
 

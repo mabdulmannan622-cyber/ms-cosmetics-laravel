@@ -115,6 +115,7 @@ function showView(viewId) {
 
     if (viewId === 'products-view') loadProducts();
     if (viewId === 'flash-sale-view') loadFlashSaleConfig();
+    if (viewId === 'pixel-view') loadPixelConfig();
     if (viewId === 'social-view') loadSocialConfig();
     if (viewId === 'account-view') loadAccountInfo();
     if (viewId === 'orders-view') loadAdminOrders();
@@ -1514,3 +1515,30 @@ async function copyProductLink(id) {
         prompt("Please copy the link below:", productUrl);
     }
 }
+
+// --- Meta Pixel Config Functions ---
+async function loadPixelConfig() {
+    try {
+        const { data } = await supabaseClient.from('settings').select('value').eq('key', 'facebook-pixel-id').single();
+        const input = document.getElementById('manage-pixel-id');
+        if (input && data) {
+            input.value = data.value || '';
+        }
+    } catch(e) {
+        console.warn('Failed to load Meta Pixel ID:', e);
+    }
+}
+
+async function adminSavePixelId() {
+    const input = document.getElementById('manage-pixel-id');
+    const pixelId = input ? input.value.trim() : '';
+    
+    try {
+        const { error } = await supabaseClient.from('settings').upsert({ key: 'facebook-pixel-id', value: pixelId });
+        if (error) throw error;
+        await showCustomAlert('Saved!', 'Meta Pixel ID updated successfully!', '✅');
+    } catch(e) {
+        await showCustomAlert('Error', 'Failed to save Meta Pixel ID: ' + e.message, '❌');
+    }
+}
+
